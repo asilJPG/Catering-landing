@@ -1,12 +1,13 @@
 // Всё содержимое сайта в одном месте.
 // ВАЖНО: название, контакты, меню, цены и условия — заготовки. Замените на реальные перед запуском.
 
-/** Рабочее название. Когда утвердите своё — поменяйте здесь, оно обновится по всему сайту. */
-export const BRAND = 'Luma Catering';
+/** Название компании. Меняется здесь — обновится по всему сайту. */
+export const BRAND = 'AYYOM';
 
 export const PHONE = '+998 (90) 123-45-67';
 export const PHONE_HREF = `tel:${PHONE.replace(/[^+\d]/g, '')}`;
-export const EMAIL = 'hello@lumacatering.uz';
+/** Корпоративная почта. Пока пусто — на сайте не показывается. Впишите настоящую, когда заведёте. */
+export const EMAIL = '';
 export const INSTAGRAM_HREF = 'https://instagram.com';
 export const TELEGRAM_HREF = 'https://t.me';
 export const CITY_SCRIPT = 'в Узбекистане';
