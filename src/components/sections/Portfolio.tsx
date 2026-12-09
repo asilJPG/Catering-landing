@@ -32,7 +32,6 @@ export default function Portfolio() {
         <SectionHead
           eyebrow="Портфолио"
           title="События, которые мы накрывали"
-          text="Здесь появятся ваши проекты. Пока — места под фото: замените картинки и подписи в src/data/portfolio.ts."
         />
 
         <div role="group" aria-label="Фильтр по типу события" className="mt-10 flex flex-wrap gap-2">

@@ -4,7 +4,6 @@ import Hero from '@/components/sections/Hero';
 import Journal from '@/components/sections/Journal';
 import Marquee from '@/components/sections/Marquee';
 import MenuSection from '@/components/sections/MenuSection';
-import Philosophy from '@/components/sections/Philosophy';
 import Portfolio from '@/components/sections/Portfolio';
 import Pricing from '@/components/sections/Pricing';
 import Process from '@/components/sections/Process';
@@ -18,7 +17,6 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Formats />
-        <Philosophy />
         <MenuSection />
         <Portfolio />
         <Team />

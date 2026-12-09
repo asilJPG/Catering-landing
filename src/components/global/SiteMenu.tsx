@@ -24,7 +24,7 @@ export default function SiteMenu() {
       openMenuButtonColor="#C9A46A"
       changeMenuColorOnOpen
       closeOnClickAway
-      logoUrl="/assets/symbol-gold.svg"
+      logoUrl="/assets/logo-symbol.png"
     />
     </div>
   );

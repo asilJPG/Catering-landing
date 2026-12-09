@@ -17,7 +17,6 @@ export default function Team() {
         <SectionHead
           eyebrow="Команда"
           title="Люди, которые накрывают *ваш стол*"
-          text="Имена и фото — заглушки. Впишите настоящих людей в src/data/team.ts."
         />
 
         <ul className="mt-14 flex flex-col gap-4 lg:h-[34rem] lg:flex-row">
@@ -65,7 +64,6 @@ export default function Team() {
                     {m.role}
                   </p>
                   <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] leading-none text-ivory">{m.name}</h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-ivory/70">{m.bio}</p>
                   <Button className="mt-6" onClick={() => open()}>
                     Обсудить событие
                   </Button>

@@ -19,7 +19,6 @@ export default function Formats() {
         <SectionHead
           eyebrow="Форматы"
           title="Три формата — одно *качество*"
-          text="Выберите, как будет проходить событие. Меню, посуду, мебель и команду подберём под него."
         />
 
         <ul className="mt-14 grid gap-6 md:grid-cols-3">

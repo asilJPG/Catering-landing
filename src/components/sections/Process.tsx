@@ -58,7 +58,7 @@ export default function Process() {
       className="theme-dark relative overflow-hidden bg-wine px-5 py-24 sm:px-10 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:px-0 lg:py-0"
     >
       <div className="mx-auto w-full max-w-[96rem] lg:px-14">
-        <SectionHead eyebrow="Как проходит" title="От заявки *до уборки*" text="Четыре шага. На каждом вы знаете, что происходит дальше." />
+        <SectionHead eyebrow="Как проходит" title="От заявки *до уборки*" />
       </div>
 
       <ol

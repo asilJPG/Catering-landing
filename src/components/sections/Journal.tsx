@@ -19,7 +19,6 @@ export default function Journal() {
         <SectionHead
           eyebrow="Журнал"
           title="Полезное о событиях и столе"
-          text="Темы статей — заготовки. Когда материал готов, впишите ссылку в src/data/journal.ts."
         />
 
         <ul className="mt-14 grid gap-6 md:grid-cols-3">

@@ -22,7 +22,6 @@ export function LoaderProvider({ children }: { children: ReactNode }) {
   const gone = finished || reduced;
   const rootRef = useRef<HTMLDivElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // При «reduced motion» лоадер скрыт и CSS-ом, поэтому не мигает даже до гидрации.
@@ -35,8 +34,7 @@ export function LoaderProvider({ children }: { children: ReactNode }) {
 
     const intro = gsap.timeline();
     intro
-      .fromTo(wordRef.current, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, 0.25)
-      .fromTo(lineRef.current, { scaleX: 0 }, { scaleX: 1, duration: MIN_VISIBLE_MS / 1000, ease: 'power1.inOut' }, 0);
+      .fromTo(wordRef.current, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: 'power2.out' }, 0);
 
     const minDelay = new Promise<void>((r) => setTimeout(r, MIN_VISIBLE_MS));
     const fonts = document.fonts?.ready ?? Promise.resolve();
@@ -79,16 +77,13 @@ export function LoaderProvider({ children }: { children: ReactNode }) {
       {gone ? null : (
         <div
           ref={rootRef}
-          className="theme-dark site-loader fixed inset-0 z-[100] flex flex-col items-center justify-center bg-wine"
+          className="theme-dark site-loader fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink"
           role="status"
           aria-label="Загрузка"
         >
-          <div ref={wordRef} className="flex flex-col items-center gap-8 text-gold">
-            <LogoSymbol className="loader-spin size-20" />
-            <LogoWord className="text-2xl" />
-          </div>
-          <div className="absolute bottom-[18%] h-px w-40 overflow-hidden bg-gold/20">
-            <div ref={lineRef} className="h-full origin-left bg-gold" />
+          <div ref={wordRef} className="flex flex-col items-center gap-7">
+            <LogoSymbol className="loader-spin size-[120px]" />
+            <LogoWord className="h-14" />
           </div>
           <noscript>
             <style>{'.site-loader{display:none!important}'}</style>

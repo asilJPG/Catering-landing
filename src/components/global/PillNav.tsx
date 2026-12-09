@@ -34,8 +34,8 @@ export default function PillNav() {
         aria-label="AYYOM — наверх"
         className="pointer-events-auto flex items-center gap-3 rounded-full border border-line bg-ink/85 py-2.5 pl-4 pr-5 text-gold backdrop-blur-xl"
       >
-        <LogoSymbol className="size-6" />
-        <LogoWord className="text-base" />
+        <LogoSymbol className="size-7" />
+        <LogoWord className="h-7" />
       </a>
 
       <nav

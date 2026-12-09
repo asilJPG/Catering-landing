@@ -77,11 +77,7 @@ export default function Hero() {
 
         <div className="mt-12 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
           <div>
-            <p className="max-w-md text-[1.05rem] leading-relaxed text-ivory/75">
-              Банкеты, фуршеты и кофе-брейки: меню, посуда, мебель и команда — одним заказом. Выберите формат и
-              сразу увидите, сколько это стоит.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-4">
               <Button onClick={() => open()}>Рассчитать событие</Button>
               <LinkButton href="#menu" variant="ghost">
                 Смотреть меню

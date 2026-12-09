@@ -50,9 +50,9 @@ npm run lint
 
 ## Логотип
 
-Символ и словесный знак нарисованы временно: `src/components/brand/Logo.tsx`.
-В меню используется `public/assets/symbol-gold.svg` (есть также `burgundy` и `sand`).
-Когда будут настоящие логотипы — замените эти файлы и содержимое `Logo.tsx`.
+Настоящие логотипы (золото, PNG) лежат в `public/assets`: `logo-symbol.png`, `logo-wordmark.png`, `logo-full.png`.
+Они подключены в загрузчике, навигации, мобильном меню и подвале через `src/components/brand/Logo.tsx`.
+Фавикон — `src/app/icon.png`.
 
 ## Заявки в Telegram
 
