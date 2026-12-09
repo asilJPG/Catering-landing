@@ -1,5 +1,6 @@
 'use client';
 
+import HeroEmblem from '@/components/sections/HeroEmblem';
 import Aurora from '@/components/reactbits/Aurora';
 import SplitText from '@/components/reactbits/SplitText';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
@@ -20,7 +21,7 @@ const LINE_1 = 'Каждый день —';
 const LINE_2 = 'праздник';
 
 const BIG =
-  'block font-display text-[clamp(3rem,11.2vw,12rem)] leading-[0.9] tracking-[-0.03em] [text-wrap:balance]';
+  'block font-display text-[clamp(2.8rem,8.6vw,9rem)] leading-[0.92] tracking-[-0.03em] [text-wrap:balance]';
 
 export default function Hero() {
   const ready = useSiteReady();
@@ -54,10 +55,11 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/10 to-ink" />
       </div>
+      <HeroEmblem />
 
-      <div className="mx-auto w-full max-w-[96rem]">
-        <p className="mb-6 flex items-center gap-4 text-[0.72rem] uppercase tracking-[0.36em] text-gold">
-          <span className="h-px w-10 bg-gold/60" aria-hidden="true" />
+      <div className="pointer-events-none mx-auto w-full max-w-[96rem] [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_ul]:pointer-events-auto">
+        <p className="mb-7 flex items-center gap-4 text-[clamp(0.9rem,1.5vw,1.35rem)] uppercase tracking-[0.3em] text-gold">
+          <span className="h-px w-12 bg-gold/60 lg:w-20" aria-hidden="true" />
           Кейтеринг · {SITE.region}
         </p>
 

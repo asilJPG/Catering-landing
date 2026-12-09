@@ -3,10 +3,7 @@
 import ScrollVelocity from '@/components/reactbits/ScrollVelocity';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
-const ROWS = [
-  'Банкеты ✦ Фуршеты ✦ Кофе-брейки ✦',
-  'Меню ✦ Посуда ✦ Мебель ✦ Команда ✦',
-];
+const ROW = 'Банкеты ✦ Фуршеты ✦ Кофе-брейки ✦ Меню ✦ Посуда ✦ Мебель ✦ Команда ✦';
 
 export default function Marquee() {
   const reduced = usePrefersReducedMotion();
@@ -14,24 +11,19 @@ export default function Marquee() {
   return (
     <section
       aria-label="Что мы делаем"
-      className="theme-dark relative z-10 -mt-12 overflow-hidden rounded-t-[2.5rem] border-t border-line bg-wine py-12 lg:rounded-t-[3.5rem]"
+      className="theme-dark relative z-10 -mt-12 overflow-hidden rounded-t-[2.5rem] border-t border-line bg-wine py-7 lg:rounded-t-[3.5rem]"
     >
       {reduced ? (
-        <div className="flex flex-col gap-2 px-5 font-display text-[clamp(1.8rem,5vw,3.6rem)] text-gold">
-          {ROWS.map((row) => (
-            <p key={row}>{row}</p>
-          ))}
-        </div>
+        <p className="px-5 text-center font-display text-lg uppercase tracking-[0.3em] text-gold">{ROW}</p>
       ) : (
         <ScrollVelocity
-          texts={ROWS}
-          velocity={55}
-          outlineAlternate
+          texts={[ROW]}
+          velocity={45}
           color="#C9A46A"
-          fontSize="clamp(2.6rem, 7vw, 5.6rem)"
-          fontWeight={500}
-          gap={48}
-          className="font-display"
+          fontSize="clamp(1.05rem, 1.7vw, 1.5rem)"
+          fontWeight={400}
+          gap={36}
+          className="font-display uppercase tracking-[0.3em]"
         />
       )}
     </section>
