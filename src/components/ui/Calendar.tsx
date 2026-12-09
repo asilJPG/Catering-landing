@@ -96,7 +96,7 @@ export default function Calendar({
         </button>
       </div>
 
-      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[0.65rem] uppercase tracking-[0.12em] text-ivory/40">
+      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[0.9rem] uppercase tracking-[0.12em] text-ivory/60">
         {WEEKDAYS.map((d) => (
           <span key={d}>{d}</span>
         ))}
@@ -116,11 +116,11 @@ export default function Calendar({
               aria-pressed={selected}
               aria-label={`${day} ${MONTHS_GEN[view.m]} ${view.y}`}
               onClick={() => onChange(date)}
-              className={`aspect-square rounded-full text-sm tabular-nums transition-colors ${
+              className={`aspect-square rounded-full text-[0.95rem] tabular-nums transition-colors ${
                 selected
                   ? 'bg-gold font-medium text-ink'
                   : disabled
-                    ? 'text-ivory/20'
+                    ? 'text-ivory/35'
                     : 'text-ivory/85 hover:bg-gold/15 hover:text-gold'
               }`}
             >

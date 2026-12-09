@@ -49,8 +49,8 @@ export default function PillNav() {
               key={n.link}
               href={n.link}
               aria-current={on ? 'true' : undefined}
-              className={`rounded-full px-4 py-2 text-[0.72rem] uppercase tracking-[0.18em] transition-colors ${
-                on ? 'bg-gold text-ink' : 'text-ivory/75 hover:text-gold'
+              className={`rounded-full px-4 py-2 text-[0.9rem] uppercase tracking-[0.18em] transition-colors ${
+                on ? 'bg-gold text-ink' : 'text-ivory/85 hover:text-gold'
               }`}
             >
               {n.label}
@@ -62,7 +62,7 @@ export default function PillNav() {
       <button
         type="button"
         onClick={() => open()}
-        className="pointer-events-auto rounded-full bg-gold px-6 py-3 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink transition-colors hover:bg-gold-soft"
+        className="pointer-events-auto rounded-full bg-gold px-6 py-3 text-[0.9rem] font-medium uppercase tracking-[0.18em] text-ink transition-colors hover:bg-gold-soft"
       >
         Рассчитать
       </button>

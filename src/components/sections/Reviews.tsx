@@ -61,7 +61,7 @@ export default function Reviews() {
                   <span className="font-display text-6xl leading-none text-gold/50" aria-hidden="true">
                     “
                   </span>
-                  <span className="rounded-full border border-gold/30 px-3 py-1 text-[0.62rem] uppercase tracking-[0.24em] text-gold/80">
+                  <span className="rounded-full border border-gold/30 px-3 py-1 text-[0.9rem] uppercase tracking-[0.24em] text-gold/80">
                     Демоотзыв
                   </span>
                 </div>
@@ -72,9 +72,9 @@ export default function Reviews() {
                   <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold/15 font-display text-lg text-gold" aria-hidden="true">
                     {r.author.charAt(0)}
                   </span>
-                  <span className="text-sm uppercase tracking-[0.18em] text-ivory/65">
+                  <span className="text-[0.95rem] uppercase tracking-[0.18em] text-ivory/80">
                     {r.author}
-                    <span className="mt-0.5 block text-[0.7rem] text-gold">{r.event}</span>
+                    <span className="mt-0.5 block text-[0.9rem] text-gold">{r.event}</span>
                   </span>
                 </footer>
               </article>

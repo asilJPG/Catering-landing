@@ -96,7 +96,7 @@ export default function Hero() {
               {FACTS.map(([title, text]) => (
                 <li key={title}>
                   <p className="font-display text-lg text-gold">{title}</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-ivory/60">{text}</p>
+                  <p className="mt-0.5 text-[1.05rem] leading-relaxed text-ivory/80">{text}</p>
                 </li>
               ))}
             </ul>
@@ -107,7 +107,7 @@ export default function Hero() {
       <a
         href="#formats"
         aria-label="Листайте вниз"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.68rem] uppercase tracking-[0.34em] text-ivory/55 transition-colors hover:text-gold lg:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.9rem] uppercase tracking-[0.22em] text-ivory/75 transition-colors hover:text-gold lg:flex"
       >
         Листайте
         <span className="h-10 w-px bg-gradient-to-b from-gold to-transparent" aria-hidden="true" />

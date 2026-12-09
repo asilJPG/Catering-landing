@@ -70,10 +70,10 @@ export default function Process() {
             key={step.number}
             className="flex shrink-0 flex-col justify-between rounded-[2rem] border border-line bg-gradient-to-br from-wine-2 to-ink p-8 lg:h-[22rem] lg:w-[26rem]"
           >
-            <span className="font-display text-7xl leading-none text-gold/35">{step.number}</span>
+            <span className="font-display text-7xl leading-none text-gold/60">{step.number}</span>
             <div className="mt-10">
               <h3 className="font-display text-3xl text-ivory">{step.title}</h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-ivory/65">{step.text}</p>
+              <p className="mt-3 text-[1.15rem] leading-relaxed text-ivory/85">{step.text}</p>
             </div>
           </li>
         ))}

@@ -184,7 +184,7 @@ function DrawerPanel({
     >
       <header className="flex items-start justify-between gap-6 px-6 pb-5 pt-7 sm:px-9">
         <div>
-          <p className="text-[0.7rem] uppercase tracking-[0.3em] text-gold">
+          <p className="text-[0.9rem] uppercase tracking-[0.3em] text-gold">
             {status === 'sent' ? 'Заявка отправлена' : `Шаг ${step + 1} из ${STEPS.length}`}
           </p>
           <h2 id={titleId} className="mt-2 font-display text-3xl leading-tight">
@@ -345,7 +345,7 @@ function DrawerPanel({
                   </label>
                 </div>
                 {status === 'error' ? (
-                  <p role="alert" className="rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+                  <p role="alert" className="rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-[0.95rem] text-red-200">
                     Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз.
                   </p>
                 ) : null}
@@ -397,9 +397,9 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2.5">
-      <label htmlFor={htmlFor} className="text-[0.72rem] uppercase tracking-[0.22em] text-ivory/60">
+      <label htmlFor={htmlFor} className="text-[0.9rem] uppercase tracking-[0.22em] text-ivory/78">
         {label}
-        {optional ? <span className="ml-2 normal-case tracking-normal text-ivory/35">необязательно</span> : null}
+        {optional ? <span className="ml-2 normal-case tracking-normal text-ivory/60">необязательно</span> : null}
       </label>
       {children}
       {error ? <FieldError>{error}</FieldError> : null}
@@ -409,7 +409,7 @@ function Field({
 
 function FieldError({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <p role="alert" className={`text-sm text-red-300 ${className}`}>
+    <p role="alert" className={`text-[0.95rem] text-red-300 ${className}`}>
       {children}
     </p>
   );

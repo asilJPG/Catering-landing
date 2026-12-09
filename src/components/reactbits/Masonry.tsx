@@ -125,7 +125,7 @@ const IMAGE =
 const CAPTION =
   'pointer-events-none absolute right-0 bottom-0 left-0 flex flex-col gap-0.5 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.02)_15%,rgba(0,0,0,0.08)_30%,rgba(0,0,0,0.18)_45%,rgba(0,0,0,0.3)_60%,rgba(0,0,0,0.42)_75%,rgba(0,0,0,0.5)_88%,rgba(0,0,0,0.54)_100%)] px-3.5 pt-10 pb-3 text-white [transition:opacity_0.35s_ease,transform_0.5s_cubic-bezier(0.2,0.8,0.2,1)] data-[mode=hover]:[transform:translateY(6px)] data-[mode=hover]:opacity-0 data-[mode=hover]:group-hover/item:[transform:none] data-[mode=hover]:group-hover/item:opacity-100 data-[mode=hover]:group-focus-visible/card:[transform:none] data-[mode=hover]:group-focus-visible/card:opacity-100';
 const TITLE = 'text-sm leading-[1.3] font-semibold tracking-[-0.01em]';
-const TEXT = 'text-xs leading-[1.4] opacity-80';
+const TEXT = 'text-sm leading-[1.4] opacity-90';
 const GHOST = 'pointer-events-none absolute top-0 left-0';
 const BOX = 'fixed inset-0 z-[1000]';
 const BOX_BACKDROP = 'absolute inset-0 bg-[rgba(9,9,11,0.9)]';

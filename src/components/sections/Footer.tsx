@@ -64,7 +64,7 @@ export default function Footer() {
                   </li>
                 ))
               ) : (
-                <li className="text-ivory/40">Появятся, когда вы впишете их в src/data/site.ts</li>
+                <li className="text-ivory/60">Появятся, когда вы впишете их в src/data/site.ts</li>
               )}
               <li className="pt-2">
                 <Button variant="ghost" onClick={() => open()}>
@@ -74,7 +74,7 @@ export default function Footer() {
             </FooterColumn>
           </div>
 
-          <p className="mt-16 border-t border-line pt-6 text-xs uppercase tracking-[0.24em] text-ivory/35">
+          <p className="mt-16 border-t border-line pt-6 text-sm uppercase tracking-[0.24em] text-ivory/60">
             © {year ?? ''} {SITE.name}
           </p>
         </div>
@@ -86,8 +86,8 @@ export default function Footer() {
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-[0.7rem] uppercase tracking-[0.3em] text-gold">{title}</h3>
-      <ul className="mt-5 flex flex-col gap-3 text-sm text-ivory/70">{children}</ul>
+      <h3 className="text-[0.9rem] uppercase tracking-[0.3em] text-gold">{title}</h3>
+      <ul className="mt-5 flex flex-col gap-3 text-[0.95rem] text-ivory/82">{children}</ul>
     </div>
   );
 }

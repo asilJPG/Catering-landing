@@ -32,7 +32,7 @@ export function SectionHead({
   return (
     <header className={`max-w-3xl ${className}`}>
       <p
-        className={`mb-5 flex items-center gap-4 text-[0.72rem] uppercase tracking-[0.34em] ${
+        className={`mb-5 flex items-center gap-4 text-[0.9rem] uppercase tracking-[0.22em] ${
           light ? 'text-burgundy' : 'text-gold'
         }`}
       >
@@ -47,7 +47,7 @@ export function SectionHead({
         <Accent text={title} tone={tone} />
       </h2>
       {text ? (
-        <p className={`mt-5 max-w-xl text-base leading-relaxed ${light ? 'text-ink/65' : 'text-ivory/65'}`}>{text}</p>
+        <p className={`mt-5 max-w-xl text-base leading-relaxed ${light ? 'text-ink/78' : 'text-ivory/80'}`}>{text}</p>
       ) : null}
     </header>
   );

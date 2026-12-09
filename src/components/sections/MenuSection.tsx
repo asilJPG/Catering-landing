@@ -68,10 +68,10 @@ export default function MenuSection() {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(s.id)}
                 onKeyDown={(e) => onTabKey(e, i)}
-                className={`shrink-0 rounded-full border px-5 py-2.5 text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
+                className={`shrink-0 rounded-full border px-5 py-2.5 text-[0.95rem] uppercase tracking-[0.16em] transition-colors ${
                   selected
                     ? 'border-ink bg-ink text-ivory'
-                    : 'border-ink/20 text-ink/70 hover:border-burgundy hover:text-burgundy'
+                    : 'border-ink/20 text-ink/80 hover:border-burgundy hover:text-burgundy'
                 } ${i === firstService ? 'sm:ml-4' : ''}`}
               >
                 {s.title}
@@ -91,7 +91,7 @@ export default function MenuSection() {
               key={`${active.id}-${colIndex}`}
               items={items}
               theme="light"
-              accentColor="#6B1730"
+              accentColor="transparent"
               frame={false}
               maxHeight={4000}
               width="100%"
@@ -107,19 +107,19 @@ export default function MenuSection() {
                 const entry = item as AnimatedListEntry;
                 return (
                   <div
-                    className={`group flex w-full min-w-0 items-baseline justify-between gap-6 rounded-2xl border px-5 py-4 transition-all duration-300 hover:translate-x-1.5 sm:px-6 ${
+                    className={`group flex w-full min-w-0 items-baseline justify-between gap-6 rounded-2xl border px-5 py-4 transition-all duration-300 sm:px-6 ${
                       isSelected
                         ? 'border-burgundy/40 bg-white shadow-[0_10px_40px_rgba(107,23,48,0.14)]'
-                        : 'border-ink/10 bg-white/55 hover:border-burgundy/30 hover:bg-white hover:shadow-[0_10px_40px_rgba(107,23,48,0.12)]'
+                        : 'border-ink/15 bg-white/70 hover:border-burgundy/30 hover:bg-white hover:shadow-[0_10px_40px_rgba(107,23,48,0.12)]'
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="font-display text-xl leading-snug text-ink">{entry.title}</p>
+                      <p className="font-display text-[1.3rem] font-medium leading-snug text-ink">{entry.title}</p>
                       {entry.description ? (
-                        <p className="mt-1 text-sm leading-relaxed text-ink/55">{entry.description}</p>
+                        <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/82">{entry.description}</p>
                       ) : null}
                     </div>
-                    <p className="shrink-0 text-right font-display text-lg text-burgundy">{entry.meta}</p>
+                    <p className="shrink-0 whitespace-nowrap text-right font-sans text-[1.15rem] font-semibold tabular-nums text-burgundy">{entry.meta}</p>
                   </div>
                 );
               }}

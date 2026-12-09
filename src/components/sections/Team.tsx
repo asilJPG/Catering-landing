@@ -53,14 +53,14 @@ export default function Team() {
                     />
                     <p className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 [writing-mode:vertical-rl] rotate-180 whitespace-nowrap font-display text-2xl text-ivory lg:block">
                       {m.name}
-                      <span className="ml-4 font-sans text-[0.7rem] uppercase tracking-[0.26em] text-gold">{m.role}</span>
+                      <span className="ml-4 font-sans text-[0.9rem] uppercase tracking-[0.26em] text-gold">{m.role}</span>
                     </p>
                   </>
                 ) : null}
 
                 {/* Раскрытая карточка (на телефоне открыты все) */}
                 <div className={`absolute inset-x-0 bottom-0 p-7 sm:p-9 ${on ? '' : 'lg:hidden'}`}>
-                  <p className="inline-block rounded-full border border-gold/40 bg-ink/50 px-3 py-1 text-[0.68rem] uppercase tracking-[0.26em] text-gold backdrop-blur">
+                  <p className="inline-block rounded-full border border-gold/40 bg-ink/50 px-3 py-1 text-[0.9rem] uppercase tracking-[0.26em] text-gold backdrop-blur">
                     {m.role}
                   </p>
                   <h3 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] leading-none text-ivory">{m.name}</h3>
