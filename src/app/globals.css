@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+/* Палитра и шрифты AYYOM. Меняются здесь — обновятся по всему сайту. */
+@theme inline {
+  --color-ink: #14050a; /* бордово-чёрный */
+  --color-wine: #1d070e; /* вино */
+  --color-wine-2: #2a0d17; /* приподнятые поверхности */
+  --color-gold: #c9a46a;
+  --color-gold-soft: #e3c99a;
+  --color-ivory: #efe3d0;
+  --color-line: rgb(201 164 106 / 0.22);
+  --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Поля форм */
+.input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background: rgb(20 5 10 / 0.55);
+  padding: 0.9rem 1.1rem;
+  color: var(--color-ivory);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input::placeholder {
+  color: rgb(239 227 208 / 0.35);
+}
+.input:hover {
+  border-color: rgb(201 164 106 / 0.5);
+}
+.input:focus-visible {
+  border-color: var(--color-gold);
+}
+.input[aria-invalid='true'] {
+  border-color: #f87171;
+}
+input[type='date'].input {
+  color-scheme: dark;
+}
+
+/* Ползунок */
+.range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(201 164 106 / 0.35);
+  outline: none;
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  border: 5px solid var(--color-wine);
+  box-shadow: 0 0 0 1px var(--color-gold);
+}
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  border: 5px solid var(--color-wine);
+  box-shadow: 0 0 0 1px var(--color-gold);
+}
+.range:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 10px;
+}
+
+/* Лоадер и карусель */
+.loader-spin {
+  animation: ayyom-spin 3.2s linear infinite;
+}
+@keyframes ayyom-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ayyom-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Уважаем системную настройку «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .site-loader,
+  .loader-spin {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

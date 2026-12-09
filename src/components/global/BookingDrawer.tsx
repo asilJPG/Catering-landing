@@ -1,0 +1,418 @@
+'use client';
+
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Check, Minus, Plus, X } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { OCCASIONS, type BookingPayload } from '@/data/booking';
+import { useClientValue, usePrefersReducedMotion } from '@/lib/hooks';
+import { useBooking } from './BookingProvider';
+
+const STEPS = ['Повод', 'Дата и гости', 'Контакты'] as const;
+
+type Form = Required<Pick<BookingPayload, 'occasion' | 'date' | 'guests' | 'name' | 'phone' | 'comment'>> & {
+  website: string;
+};
+type Errors = Partial<Record<keyof Form, string>>;
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+function toIso(d: Date) {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function validate(step: number, f: Form, minDate: string): Errors {
+  const e: Errors = {};
+  if (step === 0 && !f.occasion) e.occasion = 'Выберите повод';
+  if (step === 1) {
+    if (!f.date) e.date = 'Выберите дату';
+    else if (minDate && f.date < minDate) e.date = 'Эта дата уже прошла';
+    if (!Number.isFinite(f.guests) || f.guests < 1) e.guests = 'Укажите число гостей';
+  }
+  if (step === 2) {
+    if (f.name.trim().length < 2) e.name = 'Укажите имя';
+    if (f.phone.replace(/\D/g, '').length < 9) e.phone = 'Укажите телефон';
+  }
+  return e;
+}
+
+const FOCUSABLE =
+  'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+export default function BookingDrawer() {
+  const { isOpen, close, preset } = useBooking();
+  const reduced = usePrefersReducedMotion();
+
+  return (
+    <AnimatePresence>
+      {isOpen ? (
+        <motion.div
+          key="booking"
+          className="fixed inset-0 z-[95]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reduced ? 0 : 0.3 }}
+        >
+          <button
+            type="button"
+            aria-label="Закрыть форму"
+            className="absolute inset-0 h-full w-full cursor-default bg-ink/70 backdrop-blur-sm"
+            onClick={close}
+          />
+          <DrawerPanel key={preset.occasion ?? 'none'} initialOccasion={preset.occasion ?? ''} onClose={close} reduced={reduced} />
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
+function DrawerPanel({
+  initialOccasion,
+  onClose,
+  reduced,
+}: {
+  initialOccasion: string;
+  onClose: () => void;
+  reduced: boolean;
+}) {
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState(0);
+  const [showErrors, setShowErrors] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  const [form, setForm] = useState<Form>({
+    occasion: initialOccasion,
+    date: '',
+    guests: 50,
+    name: '',
+    phone: '',
+    comment: '',
+    website: '',
+  });
+
+  // «Завтра» считаем только в браузере: на сервере дата зависит от времени сборки.
+  const minDate = useClientValue(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return toIso(d);
+  }) ?? '';
+
+  const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
+  const errors = validate(step, form, minDate);
+  const err = (key: keyof Form) => (showErrors ? errors[key] : undefined);
+
+  // Блокируем прокрутку страницы и возвращаем фокус туда, откуда пришли.
+  useEffect(() => {
+    const html = document.documentElement;
+    const previous = document.activeElement as HTMLElement | null;
+    const prevOverflow = html.style.overflow;
+    html.style.overflow = 'hidden';
+    panelRef.current?.focus();
+    return () => {
+      html.style.overflow = prevOverflow;
+      previous?.focus?.();
+    };
+  }, []);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      onClose();
+      return;
+    }
+    if (e.key !== 'Tab' || !panelRef.current) return;
+    const nodes = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+      (n) => n.offsetParent !== null
+    );
+    if (nodes.length === 0) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  const next = () => {
+    if (Object.keys(errors).length > 0) {
+      setShowErrors(true);
+      return;
+    }
+    setShowErrors(false);
+    setStep((s) => s + 1);
+  };
+
+  const submit = async () => {
+    if (Object.keys(errors).length > 0) {
+      setShowErrors(true);
+      return;
+    }
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form satisfies BookingPayload),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+      setStatus(res.ok && data.ok ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  const slide = reduced ? { duration: 0 } : { type: 'tween' as const, ease: [0.22, 1, 0.36, 1] as const, duration: 0.5 };
+
+  return (
+    <motion.aside
+      ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+      className="absolute inset-y-0 right-0 flex w-full flex-col overflow-hidden border-l border-line bg-wine text-ivory outline-none sm:w-[30rem]"
+      initial={{ x: '100%' }}
+      animate={{ x: 0 }}
+      exit={{ x: '100%' }}
+      transition={slide}
+    >
+      <header className="flex items-start justify-between gap-6 px-6 pb-5 pt-7 sm:px-9">
+        <div>
+          <p className="text-[0.7rem] uppercase tracking-[0.3em] text-gold">
+            {status === 'sent' ? 'Заявка отправлена' : `Шаг ${step + 1} из ${STEPS.length}`}
+          </p>
+          <h2 id={titleId} className="mt-2 font-display text-3xl leading-tight">
+            {status === 'sent' ? 'Спасибо!' : STEPS[step]}
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Закрыть"
+          className="cursor-target grid size-10 shrink-0 place-items-center rounded-full border border-line text-gold transition-colors hover:bg-gold/10"
+        >
+          <X className="size-5" />
+        </button>
+      </header>
+
+      {status !== 'sent' ? (
+        <div className="flex gap-2 px-6 sm:px-9" aria-hidden="true">
+          {STEPS.map((label, i) => (
+            <span key={label} className="h-[2px] flex-1 overflow-hidden rounded bg-gold/20">
+              <span
+                className="block h-full origin-left bg-gold transition-transform duration-500"
+                style={{ transform: `scaleX(${i <= step ? 1 : 0})` }}
+              />
+            </span>
+          ))}
+        </div>
+      ) : null}
+
+      <div className="flex-1 overflow-y-auto px-6 py-8 sm:px-9">
+        {status === 'sent' ? (
+          <div className="flex flex-col items-start gap-6">
+            <span className="grid size-14 place-items-center rounded-full bg-gold text-ink">
+              <Check className="size-7" />
+            </span>
+            <p className="text-lg leading-relaxed text-ivory/80">
+              {form.name.trim().split(' ')[0]}, мы получили заявку: {form.occasion.toLowerCase()},{' '}
+              {form.guests} гостей. Свяжемся по номеру {form.phone}, уточним детали и пришлём смету.
+            </p>
+            <Button onClick={onClose}>Закрыть</Button>
+          </div>
+        ) : (
+          <>
+            {step === 0 ? (
+              <div role="radiogroup" aria-label="Повод" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {OCCASIONS.map((o) => {
+                  const active = form.occasion === o;
+                  return (
+                    <button
+                      key={o}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => set('occasion', o)}
+                      className={`cursor-target rounded-2xl border px-5 py-4 text-left text-[0.95rem] transition-colors ${
+                        active
+                          ? 'border-gold bg-gold/10 text-gold'
+                          : 'border-line text-ivory/80 hover:border-gold/60'
+                      }`}
+                    >
+                      {o}
+                    </button>
+                  );
+                })}
+                {err('occasion') ? <FieldError className="sm:col-span-2">{err('occasion')}</FieldError> : null}
+              </div>
+            ) : null}
+
+            {step === 1 ? (
+              <div className="flex flex-col gap-8">
+                <Field label="Дата события" htmlFor="b-date" error={err('date')}>
+                  <input
+                    id="b-date"
+                    type="date"
+                    min={minDate}
+                    value={form.date}
+                    onChange={(e) => set('date', e.target.value)}
+                    className="input"
+                    aria-invalid={Boolean(err('date'))}
+                  />
+                </Field>
+
+                <Field label={`Гостей: ${form.guests}`} htmlFor="b-guests" error={err('guests')}>
+                  <div className="flex items-center gap-4">
+                    <button
+                      type="button"
+                      aria-label="Меньше гостей"
+                      onClick={() => set('guests', Math.max(1, form.guests - 5))}
+                      className="cursor-target grid size-11 shrink-0 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
+                    >
+                      <Minus className="size-4" />
+                    </button>
+                    <input
+                      id="b-guests"
+                      type="range"
+                      min={5}
+                      max={500}
+                      step={5}
+                      value={Math.min(500, Math.max(5, form.guests))}
+                      onChange={(e) => set('guests', Number(e.target.value))}
+                      className="range flex-1"
+                    />
+                    <button
+                      type="button"
+                      aria-label="Больше гостей"
+                      onClick={() => set('guests', Math.min(2000, form.guests + 5))}
+                      className="cursor-target grid size-11 shrink-0 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
+                    >
+                      <Plus className="size-4" />
+                    </button>
+                  </div>
+                </Field>
+              </div>
+            ) : null}
+
+            {step === 2 ? (
+              <div className="flex flex-col gap-6">
+                <Field label="Имя" htmlFor="b-name" error={err('name')}>
+                  <input
+                    id="b-name"
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={(e) => set('name', e.target.value)}
+                    className="input"
+                    placeholder="Как к вам обращаться"
+                    aria-invalid={Boolean(err('name'))}
+                  />
+                </Field>
+                <Field label="Телефон" htmlFor="b-phone" error={err('phone')}>
+                  <input
+                    id="b-phone"
+                    type="tel"
+                    autoComplete="tel"
+                    value={form.phone}
+                    onChange={(e) => set('phone', e.target.value)}
+                    className="input"
+                    placeholder="+998 90 000 00 00"
+                    aria-invalid={Boolean(err('phone'))}
+                  />
+                </Field>
+                <Field label="Пожелания" htmlFor="b-comment" optional>
+                  <textarea
+                    id="b-comment"
+                    rows={3}
+                    value={form.comment}
+                    onChange={(e) => set('comment', e.target.value)}
+                    className="input resize-none"
+                    placeholder="Площадка, время, меню, ограничения"
+                  />
+                </Field>
+                {/* Ловушка для ботов: скрыта от людей и скринридеров. */}
+                <div className="absolute -left-[9999px]" aria-hidden="true">
+                  <label>
+                    Сайт
+                    <input
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.website}
+                      onChange={(e) => set('website', e.target.value)}
+                    />
+                  </label>
+                </div>
+                {status === 'error' ? (
+                  <p role="alert" className="rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+                    Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз.
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+          </>
+        )}
+      </div>
+
+      {status !== 'sent' ? (
+        <footer className="flex items-center justify-between gap-4 border-t border-line px-6 py-5 sm:px-9">
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setShowErrors(false);
+              setStep((s) => Math.max(0, s - 1));
+            }}
+            className={step === 0 ? 'invisible' : ''}
+            aria-hidden={step === 0}
+            tabIndex={step === 0 ? -1 : 0}
+          >
+            Назад
+          </Button>
+          {step < STEPS.length - 1 ? (
+            <Button onClick={next}>Далее</Button>
+          ) : (
+            <Button onClick={submit} disabled={status === 'sending'}>
+              {status === 'sending' ? 'Отправляем…' : status === 'error' ? 'Повторить' : 'Отправить'}
+            </Button>
+          )}
+        </footer>
+      ) : null}
+    </motion.aside>
+  );
+}
+
+function Field({
+  label,
+  htmlFor,
+  error,
+  optional,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  error?: string;
+  optional?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-2.5">
+      <label htmlFor={htmlFor} className="text-[0.72rem] uppercase tracking-[0.22em] text-ivory/60">
+        {label}
+        {optional ? <span className="ml-2 normal-case tracking-normal text-ivory/35">необязательно</span> : null}
+      </label>
+      {children}
+      {error ? <FieldError>{error}</FieldError> : null}
+    </div>
+  );
+}
+
+function FieldError({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <p role="alert" className={`text-sm text-red-300 ${className}`}>
+      {children}
+    </p>
+  );
+}
