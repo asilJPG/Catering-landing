@@ -40,7 +40,7 @@ export default function Formats() {
                 onClick={() => open({ occasion: f.occasion })}
                 displayOverlayContent
                 overlayContent={
-                  <div className="flex h-full flex-col justify-end p-3">
+                  <div className="theme-dark flex h-full flex-col justify-end bg-transparent p-3">
                     <div className="flex items-end justify-between gap-4 rounded-[1.6rem] border border-white/10 bg-ink/60 p-5 backdrop-blur-md">
                       <div className="min-w-0 text-left">
                         <p className="text-[0.68rem] uppercase tracking-[0.3em] text-gold">{f.number}</p>

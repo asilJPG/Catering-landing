@@ -1,21 +1,41 @@
 @import 'tailwindcss';
 
-/* Палитра и шрифты AYYOM. Меняются здесь — обновятся по всему сайту. */
-@theme inline {
-  --color-ink: #14050a; /* бордово-чёрный */
-  --color-wine: #1d070e; /* вино */
-  --color-wine-2: #2a0d17; /* приподнятые поверхности */
-  --color-gold: #c9a46a;
-  --color-gold-soft: #e3c99a;
-  --color-ivory: #efe3d0;
-  --color-burgundy: #6b1730; /* акцент на светлых блоках */
+/* Палитра AYYOM. По умолчанию сайт светлый; тёмные блоки помечены классом .theme-dark и
+   получают исходные бордово-чёрные значения. Меняются здесь — обновятся по всему сайту. */
+@theme {
+  --color-ink: #fbf6ec; /* фон страницы */
+  --color-wine: #f3eada; /* карточки и подложки */
+  --color-wine-2: #eadcc3; /* приподнятые поверхности */
+  --color-gold: #6b1730; /* акцент: бордовый */
+  --color-gold-soft: #8c2a48; /* акцент при наведении */
+  --color-ivory: #2a0d17; /* основной текст */
+  --color-burgundy: #6b1730; /* акцент на «слоновой кости» */
   --color-sand: #d8c3a0;
-  --color-line: rgb(201 164 106 / 0.22);
+  --color-line: rgb(107 23 48 / 0.18);
+}
+
+@theme inline {
   --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-jost), system-ui, sans-serif;
 }
 
+/* Тёмный блок: исходная палитра бордо + золото */
+.theme-dark {
+  --color-ink: #14050a;
+  --color-wine: #1d070e;
+  --color-wine-2: #2a0d17;
+  --color-gold: #c9a46a;
+  --color-gold-soft: #e3c99a;
+  --color-ivory: #efe3d0;
+  --color-burgundy: #6b1730;
+  --color-line: rgb(201 164 106 / 0.22);
+  color: var(--color-ivory);
+}
+
 :root {
+  color-scheme: light;
+}
+.theme-dark {
   color-scheme: dark;
 }
 
@@ -43,26 +63,23 @@ body {
   width: 100%;
   border-radius: 1rem;
   border: 1px solid var(--color-line);
-  background: rgb(20 5 10 / 0.55);
+  background: color-mix(in srgb, var(--color-ink) 70%, transparent);
   padding: 0.9rem 1.1rem;
   color: var(--color-ivory);
   outline: none;
   transition: border-color 0.2s;
 }
 .input::placeholder {
-  color: rgb(239 227 208 / 0.35);
+  color: color-mix(in srgb, var(--color-ivory) 40%, transparent);
 }
 .input:hover {
-  border-color: rgb(201 164 106 / 0.5);
+  border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
 }
 .input:focus-visible {
   border-color: var(--color-gold);
 }
 .input[aria-invalid='true'] {
   border-color: #f87171;
-}
-input[type='date'].input {
-  color-scheme: dark;
 }
 
 /* Ползунок */
@@ -71,7 +88,7 @@ input[type='date'].input {
   -webkit-appearance: none;
   height: 2px;
   border-radius: 2px;
-  background: rgb(201 164 106 / 0.35);
+  background: color-mix(in srgb, var(--color-gold) 35%, transparent);
   outline: none;
   cursor: pointer;
 }

@@ -49,7 +49,7 @@ export default function BookingDrawer() {
       {isOpen ? (
         <motion.div
           key="booking"
-          className="fixed inset-0 z-[95]"
+          className="theme-dark fixed inset-0 z-[95]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

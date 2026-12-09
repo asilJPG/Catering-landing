@@ -28,7 +28,7 @@ export default function Team() {
                 key={m.id}
                 onMouseEnter={() => setActive(i)}
                 onFocusCapture={() => setActive(i)}
-                className={`group relative h-[28rem] basis-0 overflow-hidden rounded-[2rem] border border-line transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-auto lg:min-w-0 ${
+                className={`theme-dark group relative h-[28rem] basis-0 overflow-hidden rounded-[2rem] border border-line transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-auto lg:min-w-0 ${
                   on ? 'lg:grow-[4]' : 'lg:grow-[1]'
                 } max-lg:basis-auto`}
               >

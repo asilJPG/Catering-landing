@@ -14,7 +14,7 @@ export default function Marquee() {
   return (
     <section
       aria-label="Что мы делаем"
-      className="relative z-10 -mt-12 overflow-hidden rounded-t-[2.5rem] border-t border-line bg-wine py-12 lg:rounded-t-[3.5rem]"
+      className="theme-dark relative z-10 -mt-12 overflow-hidden rounded-t-[2.5rem] border-t border-line bg-wine py-12 lg:rounded-t-[3.5rem]"
     >
       {reduced ? (
         <div className="flex flex-col gap-2 px-5 font-display text-[clamp(1.8rem,5vw,3.6rem)] text-gold">

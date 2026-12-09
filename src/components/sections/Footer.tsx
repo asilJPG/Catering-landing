@@ -25,7 +25,7 @@ export default function Footer() {
   return (
     <>
       {/* Призыв к действию на светлом фоне, как в референсах */}
-      <section id="contacts" className="relative z-10 bg-ivory px-5 py-28 text-center text-ink sm:px-10 lg:px-14 lg:py-40">
+      <section id="contacts" className="theme-dark relative z-10 bg-ivory px-5 py-28 text-center text-ink sm:px-10 lg:px-14 lg:py-40">
         <p className="mb-8 flex items-center justify-center gap-4 text-[0.72rem] uppercase tracking-[0.34em] text-burgundy">
           <span className="h-px w-10 bg-burgundy/50" aria-hidden="true" />
           Контакты
@@ -56,7 +56,7 @@ export default function Footer() {
         </div>
       </section>
 
-      <footer className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-ink px-5 pb-10 pt-20 sm:px-10 lg:-mt-14 lg:rounded-t-[3.5rem] lg:px-14">
+      <footer className="theme-dark relative z-10 -mt-10 rounded-t-[2.5rem] bg-ink px-5 pb-10 pt-20 sm:px-10 lg:-mt-14 lg:rounded-t-[3.5rem] lg:px-14">
         <div className="mx-auto max-w-[96rem]">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <div className="text-gold">

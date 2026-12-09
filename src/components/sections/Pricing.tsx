@@ -20,7 +20,7 @@ export default function Pricing() {
   const total = tier.perGuest * guests;
 
   return (
-    <section id="pricing" className="relative z-10 bg-ivory px-5 py-24 text-ink sm:px-10 lg:px-14 lg:py-36">
+    <section id="pricing" className="theme-dark relative z-10 bg-ivory px-5 py-24 text-ink sm:px-10 lg:px-14 lg:py-36">
       <div className="mx-auto max-w-[96rem]">
         <SectionHead
           tone="light"

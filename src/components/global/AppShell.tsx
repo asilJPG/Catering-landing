@@ -23,7 +23,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         {/* Стеклянная полоса под логотипом и кнопкой меню на телефоне: читается и на тёмных, и на светлых блоках. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 z-30 h-20 border-b border-line bg-ink/85 backdrop-blur-xl lg:hidden"
+          className="theme-dark pointer-events-none fixed inset-x-0 top-0 z-30 h-20 border-b border-line bg-ink/85 backdrop-blur-xl lg:hidden"
         />
         <PillNav />
         <SiteMenu />

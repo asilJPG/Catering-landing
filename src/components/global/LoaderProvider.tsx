@@ -79,7 +79,7 @@ export function LoaderProvider({ children }: { children: ReactNode }) {
       {gone ? null : (
         <div
           ref={rootRef}
-          className="site-loader fixed inset-0 z-[100] flex flex-col items-center justify-center bg-wine"
+          className="theme-dark site-loader fixed inset-0 z-[100] flex flex-col items-center justify-center bg-wine"
           role="status"
           aria-label="Загрузка"
         >

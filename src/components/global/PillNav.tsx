@@ -28,7 +28,7 @@ export default function PillNav() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden items-start justify-between px-8 pt-5 lg:flex">
+    <div className="theme-dark pointer-events-none fixed inset-x-0 top-0 z-50 hidden items-start justify-between px-8 pt-5 lg:flex">
       <a
         href="#top"
         aria-label="AYYOM — наверх"

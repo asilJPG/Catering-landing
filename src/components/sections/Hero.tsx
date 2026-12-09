@@ -31,7 +31,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-28 pt-28 sm:px-10 lg:px-14 lg:pb-32"
+      className="theme-dark relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-28 pt-28 sm:px-10 lg:px-14 lg:pb-32"
     >
       {/* Фон: свой снимок (SITE.heroImage) или северное сияние в бордовом и золотом */}
       <div className="absolute inset-0 -z-10 bg-ink" aria-hidden="true">
