@@ -10,6 +10,7 @@ export default function SiteMenu() {
   ].filter(Boolean) as { label: string; link: string }[];
 
   return (
+    <div className="lg:hidden">
     <StaggeredMenu
       isFixed
       position="right"
@@ -25,5 +26,6 @@ export default function SiteMenu() {
       closeOnClickAway
       logoUrl="/assets/symbol-gold.svg"
     />
+    </div>
   );
 }

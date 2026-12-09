@@ -42,7 +42,7 @@ export default function Portfolio() {
               type="button"
               aria-pressed={filter === c}
               onClick={() => setFilter(c)}
-              className={`cursor-target rounded-full border px-5 py-2.5 text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
+              className={`rounded-full border px-5 py-2.5 text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
                 filter === c
                   ? 'border-gold bg-gold text-ink'
                   : 'border-line text-ivory/70 hover:border-gold/60 hover:text-gold'

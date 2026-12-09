@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Check, Minus, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import Calendar from '@/components/ui/Calendar';
 import { OCCASIONS, type BookingPayload } from '@/data/booking';
 import { useClientValue, usePrefersReducedMotion } from '@/lib/hooks';
 import { useBooking } from './BookingProvider';
@@ -194,7 +195,7 @@ function DrawerPanel({
           type="button"
           onClick={onClose}
           aria-label="Закрыть"
-          className="cursor-target grid size-10 shrink-0 place-items-center rounded-full border border-line text-gold transition-colors hover:bg-gold/10"
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-gold transition-colors hover:bg-gold/10"
         >
           <X className="size-5" />
         </button>
@@ -238,7 +239,7 @@ function DrawerPanel({
                       role="radio"
                       aria-checked={active}
                       onClick={() => set('occasion', o)}
-                      className={`cursor-target rounded-2xl border px-5 py-4 text-left text-[0.95rem] transition-colors ${
+                      className={`rounded-2xl border px-5 py-4 text-left text-[0.95rem] transition-colors ${
                         active
                           ? 'border-gold bg-gold/10 text-gold'
                           : 'border-line text-ivory/80 hover:border-gold/60'
@@ -255,14 +256,11 @@ function DrawerPanel({
             {step === 1 ? (
               <div className="flex flex-col gap-8">
                 <Field label="Дата события" htmlFor="b-date" error={err('date')}>
-                  <input
-                    id="b-date"
-                    type="date"
-                    min={minDate}
+                  <Calendar
                     value={form.date}
-                    onChange={(e) => set('date', e.target.value)}
-                    className="input"
-                    aria-invalid={Boolean(err('date'))}
+                    min={minDate}
+                    onChange={(v) => set('date', v)}
+                    invalid={Boolean(err('date'))}
                   />
                 </Field>
 
@@ -272,7 +270,7 @@ function DrawerPanel({
                       type="button"
                       aria-label="Меньше гостей"
                       onClick={() => set('guests', Math.max(1, form.guests - 5))}
-                      className="cursor-target grid size-11 shrink-0 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
+                      className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
                     >
                       <Minus className="size-4" />
                     </button>
@@ -290,7 +288,7 @@ function DrawerPanel({
                       type="button"
                       aria-label="Больше гостей"
                       onClick={() => set('guests', Math.min(2000, form.guests + 5))}
-                      className="cursor-target grid size-11 shrink-0 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
+                      className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
                     >
                       <Plus className="size-4" />
                     </button>

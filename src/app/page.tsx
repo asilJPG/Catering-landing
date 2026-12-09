@@ -7,6 +7,7 @@ import MenuSection from '@/components/sections/MenuSection';
 import Philosophy from '@/components/sections/Philosophy';
 import Portfolio from '@/components/sections/Portfolio';
 import Pricing from '@/components/sections/Pricing';
+import Process from '@/components/sections/Process';
 import Reviews from '@/components/sections/Reviews';
 import Team from '@/components/sections/Team';
 
@@ -21,6 +22,7 @@ export default function Home() {
         <MenuSection />
         <Portfolio />
         <Team />
+        <Process />
         <Pricing />
         <Reviews />
         <Journal />

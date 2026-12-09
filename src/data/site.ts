@@ -9,17 +9,20 @@ export const SITE = {
   instagram: '', // например 'https://instagram.com/ayyom'
   address: '',
   hours: '',
+  /** Фото для первого экрана (например '/hero.jpg' из папки public). Пусто — фон из северного сияния. */
+  heroImage: '',
 };
 
 export const NAV = [
-  { label: 'Форматы', link: '#formats' },
-  { label: 'Меню', link: '#menu' },
-  { label: 'Портфолио', link: '#portfolio' },
-  { label: 'Команда', link: '#team' },
-  { label: 'Цены', link: '#pricing' },
-  { label: 'Отзывы', link: '#reviews' },
-  { label: 'Журнал', link: '#journal' },
-  { label: 'Контакты', link: '#contacts' },
+  { label: 'Форматы', link: '#formats', pill: true },
+  { label: 'Меню', link: '#menu', pill: true },
+  { label: 'Портфолио', link: '#portfolio', pill: false },
+  { label: 'Команда', link: '#team', pill: true },
+  { label: 'Как проходит', link: '#process', pill: false },
+  { label: 'Цены', link: '#pricing', pill: true },
+  { label: 'Отзывы', link: '#reviews', pill: true },
+  { label: 'Журнал', link: '#journal', pill: false },
+  { label: 'Контакты', link: '#contacts', pill: false },
 ];
 
 export function phoneHref(phone: string) {

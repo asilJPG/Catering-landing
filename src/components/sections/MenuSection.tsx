@@ -13,16 +13,17 @@ export default function MenuSection() {
   const [activeId, setActiveId] = useState(PRICE_SECTIONS[0].id);
   const active = PRICE_SECTIONS.find((s) => s.id === activeId) ?? PRICE_SECTIONS[0];
 
-  const entries = useMemo<AnimatedListEntry[]>(
-    () =>
-      active.items.map((item) => ({
-        id: item.id,
-        title: item.name,
-        description: [item.note, item.unit].filter(Boolean).join(' · '),
-        meta: formatPrice(item.price),
-      })),
-    [active]
-  );
+  // Прайс в две колонки, как в «Ритуалах и ценах» референса: первая половина слева, вторая справа.
+  const columns = useMemo<AnimatedListEntry[][]>(() => {
+    const entries: AnimatedListEntry[] = active.items.map((item) => ({
+      id: item.id,
+      title: item.name,
+      description: [item.note, item.unit].filter(Boolean).join(' · '),
+      meta: formatPrice(item.price),
+    }));
+    const half = Math.ceil(entries.length / 2);
+    return [entries.slice(0, half), entries.slice(half)].filter((c) => c.length > 0);
+  }, [active]);
 
   // Стрелки влево/вправо переключают вкладки, как в обычном tablist.
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -34,12 +35,18 @@ export default function MenuSection() {
     document.getElementById(`${baseId}-tab-${PRICE_SECTIONS[next].id}`)?.focus();
   };
 
+  const firstService = PRICE_SECTIONS.findIndex((x) => x.group === 'service');
+
   return (
-    <section id="menu" className="bg-ink px-5 py-24 sm:px-10 lg:px-16 lg:py-36">
-      <div className="mx-auto max-w-[88rem]">
+    <section
+      id="menu"
+      className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-ivory px-5 pb-24 pt-24 text-ink sm:px-10 lg:-mt-14 lg:rounded-t-[3.5rem] lg:px-14 lg:pb-36 lg:pt-32"
+    >
+      <div className="mx-auto max-w-[96rem]">
         <SectionHead
+          tone="light"
           eyebrow="Меню и цены"
-          title="Что будет на столе"
+          title="Что будет *на столе*"
           text="Блюда, напитки, посуда, мебель и персонал с ценами. Цена — среднее по нашим прайсам; итог зависит от меню, площадки и числа гостей."
         />
 
@@ -61,11 +68,11 @@ export default function MenuSection() {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(s.id)}
                 onKeyDown={(e) => onTabKey(e, i)}
-                className={`cursor-target shrink-0 rounded-full border px-5 py-2.5 text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
+                className={`shrink-0 rounded-full border px-5 py-2.5 text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
                   selected
-                    ? 'border-gold bg-gold text-ink'
-                    : 'border-line text-ivory/70 hover:border-gold/60 hover:text-gold'
-                } ${s.group === 'service' && i === PRICE_SECTIONS.findIndex((x) => x.group === 'service') ? 'ml-4' : ''}`}
+                    ? 'border-ink bg-ink text-ivory'
+                    : 'border-ink/20 text-ink/70 hover:border-burgundy hover:text-burgundy'
+                } ${i === firstService ? 'sm:ml-4' : ''}`}
               >
                 {s.title}
               </button>
@@ -77,46 +84,47 @@ export default function MenuSection() {
           id={`${baseId}-panel`}
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${active.id}`}
-          className="mt-8 max-w-4xl"
+          className="mt-8 grid gap-x-10 lg:grid-cols-2"
         >
-          <AnimatedList
-            key={active.id}
-            items={entries}
-            theme="dark"
-            accentColor="#C9A46A"
-            frame={false}
-            maxHeight={4000}
-            width="100%"
-            gap={10}
-            radius={18}
-            animation={reduced ? 'none' : 'slide'}
-            stagger={0.04}
-            showGradients
-            fadeSize={36}
-            displayScrollbar={false}
-            selectOnHover
-            itemClassName="p-0! bg-transparent! shadow-none!"
-            renderItem={(item, _index, isSelected) => {
-              const entry = item as AnimatedListEntry;
-              return (
-                <div
-                  className={`cursor-target group flex w-full min-w-0 items-baseline justify-between gap-6 rounded-2xl border px-5 py-4 transition-all duration-300 hover:translate-x-1.5 sm:px-7 sm:py-5 ${
-                    isSelected
-                      ? 'border-gold/60 bg-wine-2 shadow-[0_0_44px_rgba(201,164,106,0.16)]'
-                      : 'border-line bg-wine/70 hover:border-gold/50 hover:bg-wine-2 hover:shadow-[0_0_40px_rgba(201,164,106,0.14)]'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <p className="font-display text-xl leading-snug text-ivory sm:text-2xl">{entry.title}</p>
-                    {entry.description ? (
-                      <p className="mt-1 text-sm leading-relaxed text-ivory/55">{entry.description}</p>
-                    ) : null}
+          {columns.map((items, colIndex) => (
+            <AnimatedList
+              key={`${active.id}-${colIndex}`}
+              items={items}
+              theme="light"
+              accentColor="#6B1730"
+              frame={false}
+              maxHeight={4000}
+              width="100%"
+              gap={8}
+              radius={18}
+              animation={reduced ? 'none' : 'slide'}
+              stagger={0.04}
+              showGradients={false}
+              displayScrollbar={false}
+              selectOnHover
+              itemClassName="p-0! bg-transparent! shadow-none!"
+              renderItem={(item, _index, isSelected) => {
+                const entry = item as AnimatedListEntry;
+                return (
+                  <div
+                    className={`group flex w-full min-w-0 items-baseline justify-between gap-6 rounded-2xl border px-5 py-4 transition-all duration-300 hover:translate-x-1.5 sm:px-6 ${
+                      isSelected
+                        ? 'border-burgundy/40 bg-white shadow-[0_10px_40px_rgba(107,23,48,0.14)]'
+                        : 'border-ink/10 bg-white/55 hover:border-burgundy/30 hover:bg-white hover:shadow-[0_10px_40px_rgba(107,23,48,0.12)]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="font-display text-xl leading-snug text-ink">{entry.title}</p>
+                      {entry.description ? (
+                        <p className="mt-1 text-sm leading-relaxed text-ink/55">{entry.description}</p>
+                      ) : null}
+                    </div>
+                    <p className="shrink-0 text-right font-display text-lg text-burgundy">{entry.meta}</p>
                   </div>
-                  <p className="shrink-0 text-right font-display text-lg text-gold sm:text-xl">{entry.meta}</p>
-                </div>
-              );
-            }}
-          />
+                );
+              }}
+            />
+          ))}
         </div>
       </div>
     </section>

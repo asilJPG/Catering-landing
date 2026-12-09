@@ -8,6 +8,8 @@
   --color-gold: #c9a46a;
   --color-gold-soft: #e3c99a;
   --color-ivory: #efe3d0;
+  --color-burgundy: #6b1730; /* акцент на светлых блоках */
+  --color-sand: #d8c3a0;
   --color-line: rgb(201 164 106 / 0.22);
   --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-jost), system-ui, sans-serif;
@@ -20,7 +22,7 @@
 html {
   background: var(--color-ink);
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 5rem;
 }
 
 body {

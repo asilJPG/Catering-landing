@@ -3,8 +3,8 @@
 import type { ReactNode } from 'react';
 import BookingDrawer from './BookingDrawer';
 import { BookingProvider } from './BookingProvider';
-import Cursor from './Cursor';
 import { LoaderProvider } from './LoaderProvider';
+import PillNav from './PillNav';
 import ScrollProgress from './ScrollProgress';
 import SiteMenu from './SiteMenu';
 
@@ -20,12 +20,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
           Перейти к содержанию
         </a>
         <ScrollProgress />
-        <Cursor />
-        {/* Мягкая подложка под плавающим логотипом и кнопкой меню, чтобы они не сливались с текстом. */}
+        {/* Стеклянная полоса под логотипом и кнопкой меню на телефоне: читается и на тёмных, и на светлых блоках. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 z-30 h-24 bg-gradient-to-b from-ink via-ink/60 to-transparent"
+          className="pointer-events-none fixed inset-x-0 top-0 z-30 h-20 border-b border-line bg-ink/85 backdrop-blur-xl lg:hidden"
         />
+        <PillNav />
         <SiteMenu />
         {children}
         <BookingDrawer />

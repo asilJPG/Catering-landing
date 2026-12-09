@@ -7,7 +7,7 @@ import { JOURNAL } from '@/data/journal';
 import { useFinePointer, usePrefersReducedMotion } from '@/lib/hooks';
 
 const BTN =
-  'cursor-target inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-[0.74rem] uppercase tracking-[0.18em] text-gold transition-colors hover:bg-gold hover:text-ink';
+  'inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-[0.74rem] uppercase tracking-[0.18em] text-gold transition-colors hover:bg-gold hover:text-ink';
 
 export default function Journal() {
   const fine = useFinePointer();

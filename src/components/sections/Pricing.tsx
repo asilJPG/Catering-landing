@@ -20,11 +20,12 @@ export default function Pricing() {
   const total = tier.perGuest * guests;
 
   return (
-    <section id="pricing" className="bg-wine px-5 py-24 sm:px-10 lg:px-16 lg:py-36">
-      <div className="mx-auto max-w-[88rem]">
+    <section id="pricing" className="relative z-10 bg-ivory px-5 py-24 text-ink sm:px-10 lg:px-14 lg:py-36">
+      <div className="mx-auto max-w-[96rem]">
         <SectionHead
+          tone="light"
           eyebrow="Цены"
-          title="Фуршет: три уровня меню"
+          title="Фуршет: три уровня *меню*"
           text="Цена за гостя — из наших смет на 100 гостей, с персоналом и арендой инвентаря. Выберите уровень и сдвиньте ползунок."
         />
 
@@ -34,22 +35,22 @@ export default function Pricing() {
             return (
               <SpotlightCard
                 key={t.id}
-                className={`rounded-3xl p-0 transition-shadow ${selected ? 'shadow-[0_0_0_1px_#C9A46A]' : ''}`}
-                spotlightColor="rgba(201, 164, 106, 0.26)"
-                theme="dark"
+                className={`rounded-[2rem] p-0 transition-shadow ${selected ? 'shadow-[0_0_0_2px_#6B1730]' : ''}`}
+                spotlightColor="rgba(107, 23, 48, 0.22)"
+                theme="light"
               >
                 <button
                   type="button"
                   role="radio"
                   aria-checked={selected}
                   onClick={() => setTierId(t.id)}
-                  className="cursor-target flex h-full w-full flex-col p-7 text-left sm:p-9"
+                  className="flex h-full w-full flex-col p-7 text-left sm:p-9"
                 >
                   <span className="flex items-center justify-between">
-                    <span className="text-[0.72rem] uppercase tracking-[0.3em] text-gold">{t.name}</span>
+                    <span className="text-[0.72rem] uppercase tracking-[0.3em] text-burgundy">{t.name}</span>
                     <span
                       className={`grid size-6 place-items-center rounded-full border ${
-                        selected ? 'border-gold bg-gold text-ink' : 'border-line text-transparent'
+                        selected ? 'border-burgundy bg-burgundy text-ivory' : 'border-ink/20 text-transparent'
                       }`}
                       aria-hidden="true"
                     >
@@ -58,13 +59,13 @@ export default function Pricing() {
                   </span>
                   <span className="mt-6 font-display text-[clamp(2.2rem,4vw,3.1rem)] leading-none">
                     {formatNumber(t.perGuest)}
-                    <span className="mt-2 block font-sans text-sm tracking-normal text-ivory/55">сўм / гость</span>
+                    <span className="mt-2 block font-sans text-sm tracking-normal text-ink/55">сўм / гость</span>
                   </span>
-                  <span className="mt-4 text-sm leading-relaxed text-ivory/60">{t.blurb}</span>
-                  <ul className="mt-7 flex flex-col gap-3 text-[0.92rem] leading-snug text-ivory/80">
+                  <span className="mt-4 text-sm leading-relaxed text-ink/60">{t.blurb}</span>
+                  <ul className="mt-7 flex flex-col gap-3 text-[0.92rem] leading-snug text-ink/80">
                     {t.items.map((item) => (
                       <li key={item} className="flex gap-3">
-                        <span className="mt-2 size-1 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                        <span className="mt-2 size-1 shrink-0 rounded-full bg-burgundy" aria-hidden="true" />
                         {item}
                       </li>
                     ))}
@@ -75,7 +76,7 @@ export default function Pricing() {
           })}
         </div>
 
-        <div className="mt-12 grid items-center gap-10 rounded-3xl border border-line bg-ink/60 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+        <div className="mt-12 grid items-center gap-10 rounded-[2rem] bg-ink p-7 text-ivory sm:p-10 lg:grid-cols-[1fr_auto] lg:gap-16">
           <div>
             <label htmlFor="guests" className="flex items-baseline justify-between text-sm text-ivory/65">
               <span className="uppercase tracking-[0.22em]">Гостей</span>

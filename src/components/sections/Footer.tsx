@@ -2,7 +2,9 @@
 
 import { useBooking } from '@/components/global/BookingProvider';
 import { LogoFull } from '@/components/brand/Logo';
+import { Accent } from '@/components/ui/SectionHead';
 import { Button } from '@/components/ui/Button';
+import { FORMATS } from '@/data/formats';
 import { NAV, SITE, phoneHref } from '@/data/site';
 import { useClientValue } from '@/lib/hooks';
 
@@ -21,72 +23,107 @@ export default function Footer() {
   ].filter(Boolean) as { label: string; value: string; href?: string }[];
 
   return (
-    <footer id="contacts" className="relative overflow-hidden bg-ink px-5 pb-10 pt-24 sm:px-10 lg:px-16 lg:pt-36">
-      <div className="mx-auto max-w-[88rem]">
-        <div className="grid gap-16 lg:grid-cols-[1.3fr_1fr]">
-          <div>
-            <p className="mb-6 flex items-center gap-4 text-[0.72rem] uppercase tracking-[0.34em] text-gold">
-              <span className="h-px w-10 bg-gold/60" aria-hidden="true" />
-              Контакты
-            </p>
-            <h2 className="font-display text-[clamp(2.6rem,7vw,6rem)] leading-[1.02]">
-              Расскажите
-              <br />
-              о событии
-            </h2>
-            <p className="mt-6 max-w-md leading-relaxed text-ivory/60">
-              Оставьте заявку: формат, дата и число гостей. Подготовим меню и смету.
-            </p>
-            <Button className="mt-10" onClick={() => open()}>
-              Оставить заявку
-            </Button>
-          </div>
-
-          <div className="flex flex-col gap-10">
-            {contacts.length > 0 ? (
-              <dl className="flex flex-col gap-5">
-                {contacts.map((c) => (
-                  <div key={c.label}>
-                    <dt className="text-[0.7rem] uppercase tracking-[0.28em] text-gold">{c.label}</dt>
-                    <dd className="mt-1 text-lg text-ivory">
-                      {c.href ? (
-                        <a href={c.href} className="cursor-target underline-offset-4 hover:underline">
-                          {c.value}
-                        </a>
-                      ) : (
-                        c.value
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p className="text-sm leading-relaxed text-ivory/45">
-                Телефон, почта и соцсети появятся здесь, когда вы впишете их в src/data/site.ts.
-              </p>
-            )}
-
-            <nav aria-label="Разделы сайта">
-              <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-ivory/65">
-                {NAV.map((n) => (
-                  <li key={n.link}>
-                    <a href={n.link} className="cursor-target hover:text-gold">
-                      {n.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+    <>
+      {/* Призыв к действию на светлом фоне, как в референсах */}
+      <section id="contacts" className="relative z-10 bg-ivory px-5 py-28 text-center text-ink sm:px-10 lg:px-14 lg:py-40">
+        <p className="mb-8 flex items-center justify-center gap-4 text-[0.72rem] uppercase tracking-[0.34em] text-burgundy">
+          <span className="h-px w-10 bg-burgundy/50" aria-hidden="true" />
+          Контакты
+          <span className="h-px w-10 bg-burgundy/50" aria-hidden="true" />
+        </p>
+        <h2 className="mx-auto max-w-5xl font-display text-[clamp(2.8rem,9vw,8rem)] leading-[0.95] tracking-[-0.02em] [text-wrap:balance]">
+          <Accent text="Расскажите *о событии*" tone="light" />
+        </h2>
+        <p className="mx-auto mt-8 max-w-md leading-relaxed text-ink/65">
+          Оставьте заявку: формат, дата и число гостей. Подготовим меню и смету.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => open()}
+            className="rounded-full bg-ink px-8 py-4 text-[0.78rem] font-medium uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-burgundy"
+          >
+            Оставить заявку
+          </button>
+          {SITE.phone ? (
+            <a
+              href={phoneHref(SITE.phone)}
+              className="rounded-full border border-ink/25 px-8 py-4 text-[0.78rem] font-medium uppercase tracking-[0.18em] text-ink transition-colors hover:border-burgundy hover:text-burgundy"
+            >
+              Позвонить
+            </a>
+          ) : null}
         </div>
+      </section>
 
-        <div className="mt-24 flex flex-col items-center gap-10 border-t border-line pt-12 text-gold">
-          <LogoFull />
-          <p className="text-xs uppercase tracking-[0.24em] text-ivory/40">
+      <footer className="relative z-10 -mt-10 rounded-t-[2.5rem] bg-ink px-5 pb-10 pt-20 sm:px-10 lg:-mt-14 lg:rounded-t-[3.5rem] lg:px-14">
+        <div className="mx-auto max-w-[96rem]">
+          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+            <div className="text-gold">
+              <LogoFull className="items-start" />
+              <p className="mt-6 max-w-xs text-sm leading-relaxed text-ivory/55">
+                Банкеты, фуршеты и кофе-брейки: меню, посуда, мебель и команда — одним заказом.
+              </p>
+            </div>
+
+            <FooterColumn title="Форматы">
+              {FORMATS.map((f) => (
+                <li key={f.id}>
+                  <button type="button" onClick={() => open({ occasion: f.occasion })} className="text-left hover:text-gold">
+                    {f.title}
+                  </button>
+                </li>
+              ))}
+            </FooterColumn>
+
+            <FooterColumn title="Разделы">
+              {NAV.map((n) => (
+                <li key={n.link}>
+                  <a href={n.link} className="hover:text-gold">
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </FooterColumn>
+
+            <FooterColumn title="Контакты">
+              {contacts.length > 0 ? (
+                contacts.map((c) => (
+                  <li key={c.label}>
+                    {c.href ? (
+                      <a href={c.href} className="hover:text-gold">
+                        {c.value}
+                      </a>
+                    ) : (
+                      c.value
+                    )}
+                  </li>
+                ))
+              ) : (
+                <li className="text-ivory/40">Появятся, когда вы впишете их в src/data/site.ts</li>
+              )}
+              <li className="pt-2">
+                <Button variant="ghost" onClick={() => open()}>
+                  Онлайн-заявка
+                </Button>
+              </li>
+            </FooterColumn>
+          </div>
+
+          <p className="mt-16 border-t border-line pt-6 text-xs uppercase tracking-[0.24em] text-ivory/35">
             © {year ?? ''} {SITE.name}
           </p>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
+  );
+}
+
+function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h3 className="text-[0.7rem] uppercase tracking-[0.3em] text-gold">{title}</h3>
+      <ul className="mt-5 flex flex-col gap-3 text-sm text-ivory/70">{children}</ul>
+    </div>
   );
 }
