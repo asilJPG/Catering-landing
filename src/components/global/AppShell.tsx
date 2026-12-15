@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import BookingDrawer from './BookingDrawer';
 import BrandMark from './BrandMark';
@@ -10,7 +11,20 @@ import ScrollProgress from './ScrollProgress';
 import SiteMenu from './SiteMenu';
 
 /** Всё глобальное: лоадер, прогресс скролла, курсор, меню и форма заявки. */
+/** Страницы-черновики, которые живут отдельно от лендинга: без лоадера, меню и летающего логотипа. */
+const BARE_PAGES = ['/konstruktor'];
+
 export default function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  if (BARE_PAGES.some((p) => pathname === p || pathname?.startsWith(`${p}/`))) {
+    return (
+      <BookingProvider>
+        {children}
+        <BookingDrawer />
+      </BookingProvider>
+    );
+  }
+
   return (
     <LoaderProvider>
       <BookingProvider>

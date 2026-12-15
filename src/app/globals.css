@@ -157,6 +157,29 @@ body {
   }
 }
 
+/* Конструктор стола: огонёк свечи чуть мерцает */
+.candle-flame {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ayyom-flame 1.6s ease-in-out infinite;
+}
+.candle-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ayyom-flame 2.4s ease-in-out infinite;
+}
+@keyframes ayyom-flame {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
 /* Уважаем системную настройку «меньше движения» */
 @media (prefers-reduced-motion: reduce) {
   html {
