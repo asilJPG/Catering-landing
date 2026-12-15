@@ -36,10 +36,23 @@ const cats: PortfolioCategory[] = [
   'Фуршеты',
 ];
 
+// Фото со стоков Unsplash (бесплатная лицензия unsplash.com/license) — заменить на снимки своих событий.
+const photos = [
+  '1769812343531-cfe6bc93905e',
+  '1783949397986-87d4fbf2fbea',
+  '1763429338698-439aa108e7fb',
+  '1672826979217-7156a305acf5',
+  '1763647872237-c76e660cf38b',
+  '1511795409834-ef04bbd61622',
+  '1576842546422-60562b9242ae',
+  '1769812343462-84c46af1e156',
+  '1633424411431-5eb8d0e96488',
+];
+
 export const PORTFOLIO: PortfolioProject[] = sizes.map(([width, height], i) => ({
   id: i + 1,
   category: cats[i],
-  img: `/slots/portfolio-${String(i + 1).padStart(2, '0')}.svg`,
+  img: `https://images.unsplash.com/photo-${photos[i]}?auto=format&fit=crop&w=${width}&h=${height}&q=70`,
   width,
   height,
   title: `Проект ${String(i + 1).padStart(2, '0')}`,

@@ -21,7 +21,7 @@ export default function Portfolio() {
         height: p.height,
         title: p.title,
         description: p.description,
-        alt: `${p.title} — место для фото`,
+        alt: p.description,
       })),
     [filter]
   );

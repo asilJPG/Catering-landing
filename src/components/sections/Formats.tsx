@@ -26,7 +26,7 @@ export default function Formats() {
             <li key={f.id}>
               <TiltedCard
                 imageSrc={f.image}
-                altText={`${f.title} — место для фото`}
+                altText={f.title}
                 captionText={`${f.title}: выбрать формат`}
                 containerHeight="min(74vh, 36rem)"
                 containerWidth="100%"

@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { BookingPayload } from '@/data/booking';
 
-// Заявка уходит в Telegram: бот шлёт сообщение в ваш чат через sendMessage.
-// Нужны переменные окружения (см. .env.example): TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID.
+// Заявка уходит в CRM (Convex) и, если настроен бот, уведомлением в Telegram.
+// Переменные окружения — см. .env.example. Достаточно одного из каналов.
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -78,26 +78,60 @@ export async function POST(request: Request) {
   if (parsed.bot) return NextResponse.json({ ok: true }); // боту не сообщаем, что он пойман
   if (!parsed.data) return NextResponse.json({ ok: false, error: parsed.error }, { status: 400 });
 
-  const text = toMessage(parsed.data);
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
+  const results = await Promise.all([sendToCrm(parsed.data), sendToTelegram(parsed.data)]);
+  const configured = results.filter((r) => r !== 'off');
 
-  if (!token || !chatId) {
-    // Без настроек бота: в разработке просто печатаем заявку, на продакшене честно отвечаем ошибкой.
+  if (configured.length === 0) {
+    // Ни CRM, ни бот не настроены: в разработке печатаем заявку, на продакшене честно отвечаем ошибкой.
     if (process.env.NODE_ENV !== 'production') {
-      console.info('[booking] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID не заданы. Заявка:\n' + text);
+      console.info('[booking] CRM и Telegram не настроены. Заявка:\n' + toMessage(parsed.data));
       return NextResponse.json({ ok: true, delivered: false });
     }
     return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
   }
+  if (!configured.includes('ok')) {
+    return NextResponse.json({ ok: false, error: 'delivery' }, { status: 502 });
+  }
+  return NextResponse.json({ ok: true, delivered: true });
+}
 
+type Delivery = 'ok' | 'failed' | 'off';
+
+/** Заявка в CRM (Convex HTTP-эндпоинт /landing/order). Нужны CRM_ORDERS_URL и CRM_ORDERS_SECRET. */
+async function sendToCrm(d: BookingPayload): Promise<Delivery> {
+  const url = process.env.CRM_ORDERS_URL;
+  const secret = process.env.CRM_ORDERS_SECRET;
+  if (!url || !secret) return 'off';
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${secret}` },
+      body: JSON.stringify(d),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) {
+      console.error('[booking] CRM ответила', res.status);
+      return 'failed';
+    }
+    return 'ok';
+  } catch (error) {
+    console.error('[booking] не удалось связаться с CRM', error);
+    return 'failed';
+  }
+}
+
+/** Уведомление в Telegram. Нужны TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID. */
+async function sendToTelegram(d: BookingPayload): Promise<Delivery> {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return 'off';
   try {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: chatId,
-        text,
+        text: toMessage(d),
         parse_mode: 'HTML',
         disable_web_page_preview: true,
       }),
@@ -105,11 +139,11 @@ export async function POST(request: Request) {
     });
     if (!res.ok) {
       console.error('[booking] Telegram ответил', res.status);
-      return NextResponse.json({ ok: false, error: 'telegram' }, { status: 502 });
+      return 'failed';
     }
-    return NextResponse.json({ ok: true, delivered: true });
+    return 'ok';
   } catch (error) {
     console.error('[booking] не удалось связаться с Telegram', error);
-    return NextResponse.json({ ok: false, error: 'telegram' }, { status: 502 });
+    return 'failed';
   }
 }
