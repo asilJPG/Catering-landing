@@ -97,11 +97,14 @@ export async function POST(request: Request) {
 
 type Delivery = 'ok' | 'failed' | 'off';
 
-/** Заявка в CRM (Convex HTTP-эндпоинт /landing/order). Нужны CRM_ORDERS_URL и CRM_ORDERS_SECRET. */
+// Боевой адрес CRM: так хватает одного секрета. Переопределяется переменной CRM_ORDERS_URL.
+const CRM_DEFAULT_URL = 'https://scintillating-minnow-984.eu-west-1.convex.site/landing/order';
+
+/** Заявка в CRM (Convex HTTP-эндпоинт /landing/order). Нужен CRM_ORDERS_SECRET (адрес — по умолчанию). */
 async function sendToCrm(d: BookingPayload): Promise<Delivery> {
-  const url = process.env.CRM_ORDERS_URL;
+  const url = process.env.CRM_ORDERS_URL || CRM_DEFAULT_URL;
   const secret = process.env.CRM_ORDERS_SECRET;
-  if (!url || !secret) return 'off';
+  if (!secret) return 'off';
   try {
     const res = await fetch(url, {
       method: 'POST',
