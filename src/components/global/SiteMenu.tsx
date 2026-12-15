@@ -3,6 +3,9 @@
 import StaggeredMenu from '@/components/reactbits/StaggeredMenu';
 import { NAV, SITE } from '@/data/site';
 
+// Логотип в шапке рисует BrandMark (он переезжает туда с первого экрана), поэтому в меню логотип прозрачный.
+const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
 export default function SiteMenu() {
   const socials = [
     SITE.telegram && { label: 'Telegram', link: SITE.telegram },
@@ -24,7 +27,7 @@ export default function SiteMenu() {
       openMenuButtonColor="#C9A46A"
       changeMenuColorOnOpen
       closeOnClickAway
-      logoUrl="/assets/logo-symbol.png"
+      logoUrl={TRANSPARENT_PIXEL}
     />
     </div>
   );

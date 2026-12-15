@@ -1,0 +1,117 @@
+'use client';
+
+import { useGSAP } from '@gsap/react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Image from 'next/image';
+import { useRef } from 'react';
+import { useSiteReady } from '@/components/global/LoaderProvider';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const RATIO = 332 / 1132; // высота / ширина логотипа
+const FLY_SCREENS = 0.6; // сколько экранов прокрутки занимает перелёт
+
+/**
+ * Логотип AYYOM, который живёт на фиксированном слое: на первом экране он большой и по центру
+ * (на месте #hero-logo-anchor), а при прокрутке уменьшается и «переезжает» в шапку.
+ * Золотая волна под надписью переливается и чуть дышит.
+ */
+export default function BrandMark() {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const ready = useSiteReady();
+
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el) return;
+      const root = document.documentElement;
+      const dock = () => {
+        const lg = window.matchMedia('(min-width: 1024px)').matches;
+        const w = lg ? 144 : 112;
+        // Координаты места в шапке: на десктопе внутри левой пилюли, на телефоне в левой части полосы.
+        return { w, x: lg ? 52 : 20, y: lg ? 30 : (80 - w * RATIO) / 2 };
+      };
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        let x0 = 0;
+        let y0 = 0;
+        let w0 = 1;
+        let d = dock();
+        const state = { p: 0 };
+        const ease = gsap.parseEase('power2.inOut');
+
+        const apply = () => {
+          const e = ease(state.p);
+          gsap.set(el, {
+            x: x0 + (d.x - x0) * e,
+            y: y0 + (d.y - y0) * e,
+            scale: 1 + (d.w / w0 - 1) * e,
+          });
+          root.style.setProperty('--dock', String(Math.max(0, Math.min(1, (state.p - 0.7) / 0.3))));
+        };
+
+        const measure = () => {
+          d = dock();
+          const anchor = document.getElementById('hero-logo-anchor');
+          const r = anchor?.getBoundingClientRect();
+          w0 = r && r.width > 0 ? r.width : d.w;
+          x0 = r ? r.left : d.x;
+          y0 = r ? r.top + window.scrollY : d.y;
+          el.style.width = `${w0}px`;
+          gsap.set(el, { transformOrigin: '0 0', opacity: 1 });
+          apply();
+        };
+
+        measure();
+        gsap.to(state, {
+          p: 1,
+          ease: 'none',
+          onUpdate: apply,
+          scrollTrigger: {
+            start: 0,
+            end: () => window.innerHeight * FLY_SCREENS,
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+            onRefresh: measure,
+          },
+        });
+        const onResize = () => measure();
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+      });
+
+      // «Меньше движения»: логотип сразу стоит в шапке, на первом экране его нет.
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        const place = () => {
+          const d = dock();
+          el.style.width = `${d.w}px`;
+          gsap.set(el, { transformOrigin: '0 0', x: d.x, y: d.y, scale: 1, opacity: 1 });
+          root.style.setProperty('--dock', '1');
+        };
+        place();
+        window.addEventListener('resize', place);
+        return () => window.removeEventListener('resize', place);
+      });
+
+      return () => root.style.removeProperty('--dock');
+    },
+    { scope: ref }
+  );
+
+  return (
+    <a
+      ref={ref}
+      href="#top"
+      aria-label="AYYOM Catering — наверх"
+      className="fixed left-0 top-0 z-[55] block opacity-0 will-change-transform"
+    >
+      <span className="relative block w-full" style={{ aspectRatio: '1132 / 332' }}>
+        <Image src="/assets/logo-base.png" alt="" fill priority sizes="(min-width: 1024px) 704px, 86vw" className="object-contain" />
+        <span className={`brand-swoosh ${ready ? 'brand-swoosh-in' : ''}`} aria-hidden="true" />
+      </span>
+    </a>
+  );
+}

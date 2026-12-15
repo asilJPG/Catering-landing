@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { LogoSymbol, LogoWord } from '@/components/brand/Logo';
 import { NAV } from '@/data/site';
 import { useBooking } from './BookingProvider';
 
@@ -29,14 +28,12 @@ export default function PillNav() {
 
   return (
     <div className="theme-dark pointer-events-none fixed inset-x-0 top-0 z-50 hidden items-start justify-between px-8 pt-5 lg:flex">
-      <a
-        href="#top"
-        aria-label="AYYOM — наверх"
-        className="pointer-events-auto flex items-center gap-3 rounded-full border border-line bg-ink/85 py-2.5 pl-4 pr-5 text-gold backdrop-blur-xl"
-      >
-        <LogoSymbol className="size-7" />
-        <LogoWord className="h-7" />
-      </a>
+      {/* Пустая пилюля под логотип: проявляется, когда большой логотип с первого экрана доезжает до шапки. */}
+      <div
+        aria-hidden="true"
+        className="h-[62px] w-[calc(9rem+2.5rem)] rounded-full border border-line bg-ink/85 backdrop-blur-xl"
+        style={{ opacity: 'var(--dock, 0)' }}
+      />
 
       <nav
         aria-label="Основная навигация"

@@ -1,7 +1,7 @@
 'use client';
 
 import { useBooking } from '@/components/global/BookingProvider';
-import { LogoFull } from '@/components/brand/Logo';
+import { Logo } from '@/components/brand/Logo';
 import { Button } from '@/components/ui/Button';
 import { FORMATS } from '@/data/formats';
 import { NAV, SITE, phoneHref } from '@/data/site';
@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="mx-auto max-w-[96rem]">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <div className="text-gold">
-              <LogoFull className="w-40" />
+              <Logo className="w-52" />
             </div>
 
             <FooterColumn title="Форматы">

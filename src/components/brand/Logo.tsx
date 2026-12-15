@@ -1,15 +1,9 @@
 import Image from 'next/image';
 
-// Настоящие логотипы AYYOM лежат в public/assets: символ, словесный знак и полный логотип (золото, PNG).
-// Размер задаётся через className (например, size-8 или h-7 w-auto).
-export function LogoSymbol({ className = '' }: { className?: string }) {
-  return <Image src="/assets/logo-symbol.png" alt="" width={513} height={516} className={className} aria-hidden="true" />;
-}
-
-export function LogoWord({ className = '' }: { className?: string }) {
-  return <Image src="/assets/logo-wordmark.png" alt="AYYOM Catering" width={848} height={220} className={`w-auto ${className}`} />;
-}
-
-export function LogoFull({ className = '' }: { className?: string }) {
-  return <Image src="/assets/logo-full.png" alt="AYYOM Catering" width={848} height={750} className={`h-auto ${className}`} />;
+// Логотип AYYOM Catering: public/assets/logo.png (слоновая кость + золото, прозрачный фон, для тёмных блоков).
+// Размер задаётся через className (например, h-9 или w-56).
+export function Logo({ className = '', priority = false }: { className?: string; priority?: boolean }) {
+  return (
+    <Image src="/assets/logo.png" alt="AYYOM Catering" width={1132} height={332} priority={priority} className={`h-auto ${className}`} />
+  );
 }

@@ -50,9 +50,10 @@ npm run lint
 
 ## Логотип
 
-Настоящие логотипы (золото, PNG) лежат в `public/assets`: `logo-symbol.png`, `logo-wordmark.png`, `logo-full.png`.
-Они подключены в загрузчике, навигации, мобильном меню и подвале через `src/components/brand/Logo.tsx`.
-Фавикон — `src/app/icon.png`.
+Логотип AYYOM Catering (слоновая кость и золото, прозрачный фон) — `public/assets/logo.png`.
+Он подключён через `src/components/brand/Logo.tsx` в загрузчике, навигации, мобильном меню и подвале.
+Фавикон — `src/app/icon.png` (буква A). На первом экране логотип большой и по центру (`BrandMark`), золотая волна под надписью переливается
+(слои `logo-base.png` и `logo-swoosh.png`); при прокрутке он уменьшается и переезжает в шапку.
 
 ## Заявки: CRM и Telegram
 

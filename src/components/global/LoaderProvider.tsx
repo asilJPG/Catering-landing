@@ -2,7 +2,7 @@
 
 import { gsap } from 'gsap';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { LogoSymbol, LogoWord } from '@/components/brand/Logo';
+import { Logo } from '@/components/brand/Logo';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
 const ReadyContext = createContext(false);
@@ -81,9 +81,8 @@ export function LoaderProvider({ children }: { children: ReactNode }) {
           role="status"
           aria-label="Загрузка"
         >
-          <div ref={wordRef} className="flex flex-col items-center gap-7">
-            <LogoSymbol className="loader-spin size-[120px]" />
-            <LogoWord className="h-14" />
+          <div ref={wordRef}>
+            <Logo priority className="w-[min(78vw,26rem)]" />
           </div>
           <noscript>
             <style>{'.site-loader{display:none!important}'}</style>

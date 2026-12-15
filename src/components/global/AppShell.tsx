@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import BookingDrawer from './BookingDrawer';
+import BrandMark from './BrandMark';
 import { BookingProvider } from './BookingProvider';
 import { LoaderProvider } from './LoaderProvider';
 import PillNav from './PillNav';
@@ -26,6 +27,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           className="theme-dark pointer-events-none fixed inset-x-0 top-0 z-30 h-20 border-b border-line bg-ink/85 backdrop-blur-xl lg:hidden"
         />
         <PillNav />
+        <BrandMark />
         <SiteMenu />
         {children}
         <BookingDrawer />

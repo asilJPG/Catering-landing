@@ -1,9 +1,9 @@
 'use client';
 
-import HeroEmblem from '@/components/sections/HeroEmblem';
+import { Logo } from '@/components/brand/Logo';
+import HeroSparks from '@/components/sections/HeroSparks';
 import Aurora from '@/components/reactbits/Aurora';
 import SplitText from '@/components/reactbits/SplitText';
-import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import { useBooking } from '@/components/global/BookingProvider';
 import { useSiteReady } from '@/components/global/LoaderProvider';
 import { Button, LinkButton } from '@/components/ui/Button';
@@ -20,8 +20,7 @@ const FACTS = [
 const LINE_1 = 'Каждый день —';
 const LINE_2 = 'праздник';
 
-const BIG =
-  'block font-display text-[clamp(2.8rem,8.6vw,9rem)] leading-[0.92] tracking-[-0.03em] [text-wrap:balance]';
+const BIG = 'inline-block font-display text-[clamp(2.2rem,5.6vw,5.8rem)] leading-[1] tracking-[-0.02em]';
 
 export default function Hero() {
   const ready = useSiteReady();
@@ -32,7 +31,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="theme-dark relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-28 pt-28 sm:px-10 lg:px-14 lg:pb-32"
+      className="theme-dark relative isolate flex min-h-[100svh] flex-col items-center justify-between overflow-hidden px-5 pb-10 pt-24 text-center sm:px-10 lg:px-14 lg:pt-28"
     >
       {/* Фон: свой снимок (SITE.heroImage) или северное сияние в бордовом и золотом */}
       <div className="absolute inset-0 -z-10 bg-ink" aria-hidden="true">
@@ -55,63 +54,49 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/10 to-ink" />
       </div>
-      <HeroEmblem />
+      <HeroSparks />
 
-      <div className="pointer-events-none mx-auto w-full max-w-[96rem] [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_ul]:pointer-events-auto">
-        <p className="mb-7 flex items-center gap-4 text-[clamp(0.9rem,1.5vw,1.35rem)] uppercase tracking-[0.3em] text-gold">
-          <span className="h-px w-12 bg-gold/60 lg:w-20" aria-hidden="true" />
-          Кейтеринг · {SITE.region}
-        </p>
+      <div className="flex w-full flex-1 flex-col items-center justify-center gap-8">
+        {/* Здесь стоит большой логотип: он нарисован на фиксированном слое (BrandMark) и при прокрутке переезжает в шапку. */}
+        <div
+          id="hero-logo-anchor"
+          aria-hidden="true"
+          className="aspect-[1132/332] w-[min(86vw,44rem)]"
+        >
+          {/* При «меньше движения» большой логотип просто стоит здесь. */}
+          <Logo className="w-full motion-safe:hidden" />
+        </div>
 
-        <h1 aria-label={`${LINE_1} ${LINE_2}`}>
+        <h1 aria-label={`${LINE_1} ${LINE_2}`} className="flex flex-wrap justify-center gap-x-[0.28em]">
           {play ? (
             <>
               <SplitText text={LINE_1} tag="span" className={`${BIG} text-ivory`} splitType="words" effect="rise" mask trigger="load" delay={140} duration={1.2} />
               <SplitText text={LINE_2} tag="span" className={`${BIG} italic text-gold`} splitType="words" effect="rise" mask trigger="load" delay={140} duration={1.3} />
             </>
           ) : (
-            <span className={ready || reduced ? '' : 'opacity-0'}>
-              <span className={`${BIG} text-ivory`}>{LINE_1}</span>
-              <span className={`${BIG} italic text-gold`}>{LINE_2}</span>
-            </span>
+            <>
+              <span className={`${BIG} text-ivory ${ready || reduced ? '' : 'opacity-0'}`}>{LINE_1}</span>
+              <span className={`${BIG} italic text-gold ${ready || reduced ? '' : 'opacity-0'}`}>{LINE_2}</span>
+            </>
           )}
         </h1>
 
-        <div className="mt-12 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
-          <div>
-            <div className="flex flex-wrap gap-4">
-              <Button onClick={() => open()}>Рассчитать событие</Button>
-              <LinkButton href="#menu" variant="ghost">
-                Смотреть меню
-              </LinkButton>
-            </div>
-          </div>
-
-          <SpotlightCard
-            className="rounded-3xl p-6 backdrop-blur-md"
-            spotlightColor="rgba(201, 164, 106, 0.28)"
-            theme="dark"
-          >
-            <ul className="flex flex-col gap-5">
-              {FACTS.map(([title, text]) => (
-                <li key={title}>
-                  <p className="font-display text-lg text-gold">{title}</p>
-                  <p className="mt-0.5 text-[1.05rem] leading-relaxed text-ivory/80">{text}</p>
-                </li>
-              ))}
-            </ul>
-          </SpotlightCard>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Button onClick={() => open()}>Рассчитать событие</Button>
+          <LinkButton href="#menu" variant="ghost">
+            Смотреть меню
+          </LinkButton>
         </div>
       </div>
 
-      <a
-        href="#formats"
-        aria-label="Листайте вниз"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.9rem] uppercase tracking-[0.22em] text-ivory/75 transition-colors hover:text-gold lg:flex"
-      >
-        Листайте
-        <span className="h-10 w-px bg-gradient-to-b from-gold to-transparent" aria-hidden="true" />
-      </a>
+      <ul className="mt-10 grid w-full max-w-5xl gap-6 border-t border-line pt-8 sm:grid-cols-3">
+        {FACTS.map(([title, text]) => (
+          <li key={title}>
+            <p className="font-display text-lg text-gold">{title}</p>
+            <p className="mt-0.5 text-[1.05rem] leading-relaxed text-ivory/80">{text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

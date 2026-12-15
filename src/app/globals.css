@@ -101,6 +101,44 @@ body {
   }
 }
 
+/* Золотая волна логотипа: переливается и чуть дышит */
+.brand-swoosh {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: url('/assets/logo-swoosh.png');
+  mask-image: url('/assets/logo-swoosh.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  background: linear-gradient(100deg, #7a5a2e 0%, #c9a46a 30%, #fff3d1 50%, #c9a46a 70%, #7a5a2e 100%);
+  background-size: 260% 100%;
+  transform-origin: 50% 70%;
+  clip-path: inset(0 100% 0 0);
+  animation:
+    ayyom-shimmer 3.8s linear infinite,
+    ayyom-wave 5.5s ease-in-out infinite;
+}
+.brand-swoosh-in {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+@keyframes ayyom-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+@keyframes ayyom-wave {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4%) scaleY(1.14);
+  }
+}
+
 /* Лоадер и карусель */
 .loader-spin {
   animation: ayyom-spin 12s linear infinite;
