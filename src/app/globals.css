@@ -41,7 +41,6 @@
 
 html {
   background: var(--color-ink);
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
@@ -186,20 +185,5 @@ body {
   }
 }
 
-/* Уважаем системную настройку «меньше движения» */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .site-loader,
-  .loader-spin {
-    display: none !important;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+/* Системная настройка «меньше движения» учитывается в src/lib/motion.ts (HONOR_REDUCED_MOTION) */
+

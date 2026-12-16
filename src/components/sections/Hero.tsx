@@ -56,7 +56,7 @@ export default function Hero() {
           className="aspect-[1132/332] w-[min(78vw,34rem,40svh*3.41)]"
         >
           {/* При «меньше движения» большой логотип просто стоит здесь. */}
-          <Logo className="w-full motion-safe:hidden" />
+          {reduced ? <Logo className="w-full" /> : null}
         </div>
 
         <h1 aria-label={`${LINE_1} ${LINE_2}`} className="flex flex-wrap justify-center gap-x-[0.28em]">

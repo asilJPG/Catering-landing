@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText as GSAPSplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
+import { REDUCED_QUERY } from '@/lib/motion';
 
 gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP);
 
@@ -148,7 +149,7 @@ const SplitText = ({
         onCompleteRef.current?.();
       };
 
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      if (window.matchMedia?.(REDUCED_QUERY).matches) {
         setReady(true);
         finish();
         return;

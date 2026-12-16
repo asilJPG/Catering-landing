@@ -6,11 +6,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import { useRef } from 'react';
 import { useSiteReady } from '@/components/global/LoaderProvider';
+import { MOTION_OK_QUERY, REDUCED_QUERY } from '@/lib/motion';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const RATIO = 332 / 1132; // высота / ширина логотипа
-const FLY_SCREENS = 0.6; // сколько экранов прокрутки занимает перелёт
+const FLY_SCREENS = 0.9; // сколько экранов прокрутки занимает перелёт
 
 /**
  * Логотип AYYOM, который живёт на фиксированном слое: на первом экране он большой и по центру
@@ -35,13 +36,13 @@ export default function BrandMark() {
 
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add(MOTION_OK_QUERY, () => {
         let x0 = 0;
         let y0 = 0;
         let w0 = 1;
         let d = dock();
         const state = { p: 0 };
-        const ease = gsap.parseEase('power2.inOut');
+        const ease = gsap.parseEase('power3.inOut');
 
         const apply = () => {
           const e = ease(state.p);
@@ -50,7 +51,8 @@ export default function BrandMark() {
             y: y0 + (d.y - y0) * e,
             scale: 1 + (d.w / w0 - 1) * e,
           });
-          root.style.setProperty('--dock', String(Math.max(0, Math.min(1, (state.p - 0.7) / 0.3))));
+          const t = Math.max(0, Math.min(1, (state.p - 0.3) / 0.7));
+          root.style.setProperty('--dock', String(t * t * (3 - 2 * t))); // плавное проявление пилюли
         };
 
         const measure = () => {
@@ -73,7 +75,7 @@ export default function BrandMark() {
           scrollTrigger: {
             start: 0,
             end: () => window.innerHeight * FLY_SCREENS,
-            scrub: 0.5,
+            scrub: 1.2,
             invalidateOnRefresh: true,
             onRefresh: measure,
           },
@@ -85,7 +87,7 @@ export default function BrandMark() {
 
       // «Меньше движения»: на первом экране большой логотип стоит статично (в Hero), а в шапке
       // логотип появляется, только когда пролистали ниже первого экрана.
-      mm.add('(prefers-reduced-motion: reduce)', () => {
+      mm.add(REDUCED_QUERY, () => {
         const place = () => {
           const d = dock();
           el.style.width = `${d.w}px`;

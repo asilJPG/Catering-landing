@@ -9,6 +9,7 @@ import { LoaderProvider } from './LoaderProvider';
 import PillNav from './PillNav';
 import ScrollProgress from './ScrollProgress';
 import SiteMenu from './SiteMenu';
+import SmoothScroll from './SmoothScroll';
 
 /** Всё глобальное: лоадер, прогресс скролла, курсор, меню и форма заявки. */
 /** Страницы-черновики, которые живут отдельно от лендинга: без лоадера, меню и летающего логотипа. */
@@ -34,6 +35,7 @@ export default function AppShell({ children, menu }: { children: ReactNode; menu
         >
           Перейти к содержанию
         </a>
+        <SmoothScroll />
         <ScrollProgress />
         {/* Стеклянная полоса под логотипом и кнопкой меню на телефоне: читается и на тёмных, и на светлых блоках. */}
         <div

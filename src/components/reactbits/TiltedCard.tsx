@@ -9,6 +9,7 @@ import {
   type MouseEvent,
   type ReactNode
 } from 'react';
+import { REDUCED_QUERY } from '@/lib/motion';
 
 type Axis = 'both' | 'horizontal' | 'vertical';
 
@@ -221,7 +222,7 @@ const TiltedCard = ({
     const body = bodyRef.current;
     if (!figure || !body) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia(REDUCED_QUERY).matches;
     const coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
     const state = {
       rx: 0,

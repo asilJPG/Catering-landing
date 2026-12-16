@@ -226,7 +226,7 @@ function DrawerPanel({
         </div>
       ) : null}
 
-      <div className="flex-1 overflow-y-auto px-6 py-8 sm:px-9">
+      <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-8 sm:px-9">
         {status === 'sent' ? (
           <div className="flex flex-col items-start gap-6">
             <span className="grid size-14 place-items-center rounded-full bg-gold text-ink">

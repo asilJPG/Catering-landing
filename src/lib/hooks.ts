@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { REDUCED_QUERY } from '@/lib/motion';
 
 /**
  * Подписка на media query без рассинхрона гидрации: на сервере всегда `server`,
@@ -19,7 +20,7 @@ function useMedia(query: string, server = false): boolean {
 }
 
 /** Пользователь просит поменьше анимации (системная настройка). */
-export const usePrefersReducedMotion = () => useMedia('(prefers-reduced-motion: reduce)');
+export const usePrefersReducedMotion = () => useMedia(REDUCED_QUERY);
 
 /** Мышь/трекпад с наведением — для кастомного курсора и tilt-эффектов. */
 export const useFinePointer = () => useMedia('(hover: hover) and (pointer: fine)');

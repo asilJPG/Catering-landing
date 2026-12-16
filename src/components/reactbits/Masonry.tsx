@@ -13,6 +13,7 @@ import {
 import { createPortal } from 'react-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowLeft01Icon, ArrowRight01Icon, ArrowUpRight01Icon, Cancel01Icon } from '@hugeicons/core-free-icons';
+import { REDUCED_QUERY } from '@/lib/motion';
 
 export interface MasonryItem {
   id: string | number;
@@ -381,7 +382,7 @@ const Masonry = ({
   }, [measured, ready, items]);
 
   const reduced = () =>
-    typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+    typeof window !== 'undefined' && (window.matchMedia?.(REDUCED_QUERY).matches ?? false);
 
   const paint = (id: string, spring: Spring) => {
     const node = nodes.current.get(id);
