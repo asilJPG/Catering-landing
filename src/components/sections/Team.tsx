@@ -31,11 +31,11 @@ export default function Team() {
                   on ? 'lg:grow-[4]' : 'lg:grow-[1]'
                 } max-lg:basis-auto`}
               >
-                {/* Слот под фото */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={m.image}
-                  alt={`${m.name} — место для фото`}
+                  alt={`${m.name}, ${m.role}`}
+                  style={{ objectPosition: m.position }}
                   loading="lazy"
                   className="absolute inset-0 size-full object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
