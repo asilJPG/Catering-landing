@@ -11,6 +11,10 @@ export type PriceItem = {
   unit: string;
   /** Цена в сўмах за единицу из поля unit. */
   price: number;
+  /** id форматов (banquet, buffet…), для которых подходит блюдо; нет поля — подходит всем. Приходит из CRM. */
+  formats?: string[];
+  /** Фото позиции из CRM. */
+  imageUrl?: string;
 };
 
 export type PriceSection = {

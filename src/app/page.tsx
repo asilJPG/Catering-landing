@@ -8,16 +8,18 @@ import Portfolio from '@/components/sections/Portfolio';
 import Pricing from '@/components/sections/Pricing';
 import Process from '@/components/sections/Process';
 import Reviews from '@/components/sections/Reviews';
+import { getMenu } from '@/lib/menu';
 import Team from '@/components/sections/Team';
 
-export default function Home() {
+export default async function Home() {
+  const menu = await getMenu();
   return (
     <>
       <main id="main">
         <Hero />
         <Marquee />
         <Formats />
-        <MenuSection />
+        <MenuSection sections={menu.sections} formats={menu.formats} />
         <Portfolio />
         <Team />
         <Process />
