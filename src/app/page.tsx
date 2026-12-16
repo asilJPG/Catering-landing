@@ -1,3 +1,4 @@
+import { MenuFormatProvider } from '@/components/global/MenuFormatProvider';
 import Footer from '@/components/sections/Footer';
 import Formats from '@/components/sections/Formats';
 import Hero from '@/components/sections/Hero';
@@ -16,8 +17,10 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Marquee />
-        <Formats />
-        <MenuSection />
+        <MenuFormatProvider>
+          <Formats />
+          <MenuSection />
+        </MenuFormatProvider>
         <Portfolio />
         <Team />
         <Process />
