@@ -16,15 +16,22 @@ export default function Marquee() {
       {reduced ? (
         <p className="px-5 text-center font-display text-lg uppercase tracking-[0.3em] text-gold">{ROW}</p>
       ) : (
-        <ScrollVelocity
-          texts={[ROW]}
-          velocity={45}
-          color="#C9A46A"
-          fontSize="clamp(1.05rem, 1.7vw, 1.5rem)"
-          fontWeight={400}
-          gap={36}
-          className="font-display uppercase tracking-[0.3em]"
-        />
+        <div
+          style={{
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%)',
+            maskImage: 'linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%)',
+          }}
+        >
+          <ScrollVelocity
+            texts={[ROW]}
+            velocity={45}
+            color="#C9A46A"
+            fontSize="clamp(1.05rem, 1.7vw, 1.5rem)"
+            fontWeight={400}
+            gap={36}
+            className="font-display uppercase tracking-[0.3em]"
+          />
+        </div>
       )}
     </section>
   );

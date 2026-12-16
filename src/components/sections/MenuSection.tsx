@@ -7,6 +7,9 @@ import { SectionHead } from '@/components/ui/SectionHead';
 import type { PriceSection } from '@/data/menu';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
+/** Заглушка для блюд, у которых в CRM ещё нет фото. */
+const NO_PHOTO = '/assets/no-photo.svg';
+
 export default function MenuSection({ sections: all }: { sections: PriceSection[] }) {
   const reduced = usePrefersReducedMotion();
   const baseId = useId();
@@ -17,7 +20,7 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
   const active = PRICE_SECTIONS.find((s) => s.id === activeId) ?? PRICE_SECTIONS[0];
 
   // Прайс в две колонки, как в «Ритуалах и ценах» референса: первая половина слева, вторая справа.
-  const imageById = useMemo(() => new Map(active.items.flatMap((i) => (i.imageUrl ? [[i.id, i.imageUrl] as const] : []))), [active]);
+  const imageById = useMemo(() => new Map(active.items.map((i) => [i.id, i.imageUrl || NO_PHOTO] as const)), [active]);
   const columns = useMemo<AnimatedListEntry[][]>(() => {
     const entries: AnimatedListEntry[] = active.items.map((item) => ({
       id: item.id,
