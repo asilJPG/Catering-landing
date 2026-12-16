@@ -1,3 +1,5 @@
+'use client';
+
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
 import AnimatedList, { type AnimatedListEntry } from '@/components/reactbits/AnimatedList';
 import { useBooking } from '@/components/global/BookingProvider';
