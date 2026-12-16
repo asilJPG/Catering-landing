@@ -89,7 +89,8 @@ function DrawerPanel({
 }) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(0);
+  // Если формат выбран заранее (карточка «Банкет», «Фуршет» и т.д.), первый шаг пропускаем.
+  const [step, setStep] = useState(initialOccasion ? 1 : 0);
   const [showErrors, setShowErrors] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [picked, setPicked] = useState<Picked[]>([]); // выбранные блюда с количеством, по порядку выбора
@@ -240,6 +241,24 @@ function DrawerPanel({
           </div>
         ) : (
           <>
+            {step > 0 && form.occasion ? (
+              <p className="mb-7 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-[1rem] text-ivory">
+                <span>
+                  Формат: <span className="font-medium text-gold">{form.occasion}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowErrors(false);
+                    setStep(0);
+                  }}
+                  className="text-[0.9rem] text-ivory/70 underline underline-offset-4 hover:text-gold"
+                >
+                  Изменить
+                </button>
+              </p>
+            ) : null}
+
             {step === 0 ? (
               <div role="radiogroup" aria-label="Повод" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {OCCASIONS.map((o) => {
