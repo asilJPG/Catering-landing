@@ -4,27 +4,13 @@ import { useId, useMemo, useState, type KeyboardEvent } from 'react';
 import AnimatedList, { type AnimatedListEntry } from '@/components/reactbits/AnimatedList';
 import { SectionHead } from '@/components/ui/SectionHead';
 import type { PriceSection } from '@/data/menu';
-import type { MenuFormat } from '@/lib/menu';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
-export default function MenuSection({ sections: all, formats }: { sections: PriceSection[]; formats: MenuFormat[] }) {
+export default function MenuSection({ sections: all }: { sections: PriceSection[] }) {
   const reduced = usePrefersReducedMotion();
   const baseId = useId();
-  const [format, setFormat] = useState<string | null>(null);
   const [activeId, setActiveId] = useState(all[0].id);
-
-  // Фильтр по формату касается только блюд; посуда, мебель и персонал видны всегда.
-  const PRICE_SECTIONS = useMemo(
-    () =>
-      all
-        .map((s) =>
-          s.group === 'menu' && format
-            ? { ...s, items: s.items.filter((i) => !i.formats || i.formats.includes(format)) }
-            : s
-        )
-        .filter((s) => s.items.length > 0),
-    [all, format]
-  );
+  const PRICE_SECTIONS = all;
   const active = PRICE_SECTIONS.find((s) => s.id === activeId) ?? PRICE_SECTIONS[0];
 
   // Прайс в две колонки, как в «Ритуалах и ценах» референса: первая половина слева, вторая справа.
@@ -60,34 +46,13 @@ export default function MenuSection({ sections: all, formats }: { sections: Pric
           tone="light"
           eyebrow="Меню"
           title="Что будет *на столе*"
-          text="Выберите формат события — покажем подходящие блюда."
+          text="Блюда и напитки, посуда, мебель и команда — всё в одном месте."
         />
-
-        {formats.length > 0 ? (
-          <div role="group" aria-label="Формат события" className="mt-10 flex flex-wrap items-center gap-2">
-            <span className="mr-2 text-[0.95rem] uppercase tracking-[0.16em] text-ink/70">Формат</span>
-            {[{ id: null, label: 'Все' }, ...formats].map((f) => (
-              <button
-                key={f.id ?? 'all'}
-                type="button"
-                aria-pressed={format === f.id}
-                onClick={() => setFormat(f.id)}
-                className={`rounded-full border px-4 py-2 text-[0.95rem] transition-colors ${
-                  format === f.id
-                    ? 'border-burgundy bg-burgundy text-ivory'
-                    : 'border-ink/20 text-ink/80 hover:border-burgundy hover:text-burgundy'
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-        ) : null}
 
         <div
           role="tablist"
           aria-label="Разделы меню"
-          className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-3 sm:mx-0 sm:flex-wrap sm:px-0 [scrollbar-width:none]"
+          className="-mx-5 mt-12 flex gap-2 overflow-x-auto px-5 pb-3 sm:mx-0 sm:flex-wrap sm:px-0 [scrollbar-width:none]"
         >
           {PRICE_SECTIONS.map((s, i) => {
             const selected = s.id === active.id;

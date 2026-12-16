@@ -19,7 +19,7 @@ export default async function Home() {
         <Hero />
         <Marquee />
         <Formats />
-        <MenuSection sections={menu.sections} formats={menu.formats} />
+        <MenuSection sections={menu.sections} />
         <Portfolio />
         <Team />
         <Process />
