@@ -59,7 +59,7 @@ export default function Hero() {
           {reduced ? <Logo className="w-full" /> : null}
         </div>
 
-        <h1 aria-label={`${LINE_1} ${LINE_2}`} className="flex flex-wrap justify-center gap-x-[0.28em]">
+        <h1 aria-label={`${LINE_1} ${LINE_2}`} className="hero-fade flex flex-wrap justify-center gap-x-[0.28em]">
           {play ? (
             <>
               <SplitText text={LINE_1} tag="span" className={`${BIG} text-ivory`} splitType="words" effect="rise" mask trigger="load" delay={140} duration={1.2} />
@@ -73,7 +73,7 @@ export default function Hero() {
           )}
         </h1>
 
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="hero-fade flex flex-wrap justify-center gap-4">
           <Button onClick={() => open()}>Рассчитать событие</Button>
           <LinkButton href="#menu" variant="ghost">
             Смотреть меню
@@ -81,7 +81,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <ul className="mt-6 grid w-full max-w-5xl gap-4 border-t border-line pt-6 sm:grid-cols-3">
+      <ul className="hero-fade mt-6 grid w-full max-w-5xl gap-4 border-t border-line pt-6 sm:grid-cols-3">
         {FACTS.map(([title, text]) => (
           <li key={title}>
             <p className="font-display text-lg text-gold">{title}</p>

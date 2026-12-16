@@ -46,6 +46,7 @@ export default function BrandMark() {
 
         const apply = () => {
           const e = ease(state.p);
+          root.style.setProperty('--fly', String(Math.min(1, state.p * 2.2)));
           gsap.set(el, {
             x: x0 + (d.x - x0) * e,
             y: y0 + (d.y - y0) * e,
@@ -106,7 +107,10 @@ export default function BrandMark() {
         };
       });
 
-      return () => root.style.removeProperty('--dock');
+      return () => {
+        root.style.removeProperty('--dock');
+        root.style.removeProperty('--fly');
+      };
     },
     { scope: ref }
   );

@@ -100,6 +100,13 @@ body {
   }
 }
 
+/* Текст первого экрана размывается и гаснет, пока логотип летит в шапку (--fly задаёт BrandMark) */
+.hero-fade {
+  opacity: calc(1 - var(--fly, 0));
+  filter: blur(calc(var(--fly, 0) * 16px));
+  will-change: opacity, filter;
+}
+
 /* Золотая волна логотипа: только мягкий перелив, без движения (чтобы не заходила на буквы) */
 .brand-swoosh {
   position: absolute;
