@@ -1,14 +1,14 @@
 'use client';
 
 import { ArrowUpRight } from 'lucide-react';
-import { useMenuFormat } from '@/components/global/MenuFormatProvider';
+import { useBooking } from '@/components/global/BookingProvider';
 import TiltedCard from '@/components/reactbits/TiltedCard';
 import { SectionHead } from '@/components/ui/SectionHead';
 import { FORMATS } from '@/data/formats';
 import { useFinePointer, usePrefersReducedMotion } from '@/lib/hooks';
 
 export default function Formats() {
-  const { showMenu } = useMenuFormat();
+  const { open } = useBooking();
   const fine = useFinePointer();
   const reduced = usePrefersReducedMotion();
   const tilt = fine && !reduced;
@@ -27,7 +27,7 @@ export default function Formats() {
               <TiltedCard
                 imageSrc={f.image}
                 altText={f.title}
-                captionText={`${f.title}: смотреть меню`}
+                captionText={`${f.title}: выбрать формат`}
                 containerHeight="min(74vh, 36rem)"
                 containerWidth="100%"
                 imageHeight="100%"
@@ -36,7 +36,7 @@ export default function Formats() {
                 scaleOnHover={tilt ? 1.03 : 1}
                 showTooltip={false}
                 radius={32}
-                onClick={() => showMenu(f.id)}
+                onClick={() => open({ occasion: f.occasion })}
                 displayOverlayContent
                 overlayContent={
                   <div className="theme-dark flex h-full flex-col justify-end bg-transparent p-3">
@@ -45,7 +45,6 @@ export default function Formats() {
                         <p className="text-[0.9rem] uppercase tracking-[0.3em] text-gold">{f.number}</p>
                         <h3 className="mt-1 font-display text-3xl leading-none text-ivory">{f.title}</h3>
                         <p className="mt-3 line-clamp-3 text-[1.05rem] leading-relaxed text-ivory/85">{f.text}</p>
-                        <p className="mt-3 text-[0.85rem] uppercase tracking-[0.22em] text-gold">Смотреть меню</p>
                       </div>
                       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold text-ink" aria-hidden="true">
                         <ArrowUpRight className="size-5" />
