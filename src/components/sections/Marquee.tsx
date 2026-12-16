@@ -19,7 +19,7 @@ export default function Marquee() {
         <ScrollVelocity
           texts={[ROW]}
           velocity={45}
-          color="#D9BD84"
+          color="#C9A46A"
           fontSize="clamp(1.05rem, 1.7vw, 1.5rem)"
           fontWeight={400}
           gap={36}

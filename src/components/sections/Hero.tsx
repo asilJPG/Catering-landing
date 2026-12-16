@@ -32,12 +32,12 @@ export default function Hero() {
       id="top"
       className="theme-dark relative isolate flex min-h-[calc(100svh-2.5rem)] flex-col items-center justify-between overflow-hidden px-5 pb-24 pt-24 text-center sm:px-10 lg:px-14 lg:pt-28"
     >
-      {/* Фон: свой снимок (SITE.heroImage) или спокойный тональный изумруд без радужных переходов */}
+      {/* Фон: свой снимок (SITE.heroImage) или бордо с тёплым золотым свечением по бокам и тёмной серединой */}
       <div
         className="absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(70% 60% at 50% 36%, #1c7a5e 0%, rgba(14,90,69,0) 72%), linear-gradient(180deg, #0e5a45 0%, #0c4636 62%, #0b2a21 100%)',
+            'radial-gradient(46% 62% at 50% 44%, rgba(14,3,7,0.95) 0%, rgba(14,3,7,0.6) 55%, rgba(14,3,7,0) 100%), radial-gradient(44% 75% at 0% 38%, #b9824a 0%, rgba(185,130,74,0) 100%), radial-gradient(44% 75% at 100% 38%, #b9824a 0%, rgba(185,130,74,0) 100%), linear-gradient(180deg, #4a1424 0%, #2a0a14 62%, #14050a 100%)',
         }}
         aria-hidden="true"
       >

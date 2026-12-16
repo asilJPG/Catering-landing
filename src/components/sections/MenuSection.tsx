@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 import AnimatedList, { type AnimatedListEntry } from '@/components/reactbits/AnimatedList';
 import { SectionHead } from '@/components/ui/SectionHead';
 import type { PriceSection } from '@/data/menu';
@@ -10,10 +11,13 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
   const reduced = usePrefersReducedMotion();
   const baseId = useId();
   const [activeId, setActiveId] = useState(all[0].id);
+  // Фото блюда, которое показываем рядом с курсором (поверх всей страницы)
+  const [peek, setPeek] = useState<{ src: string; x: number; y: number } | null>(null);
   const PRICE_SECTIONS = all;
   const active = PRICE_SECTIONS.find((s) => s.id === activeId) ?? PRICE_SECTIONS[0];
 
   // Прайс в две колонки, как в «Ритуалах и ценах» референса: первая половина слева, вторая справа.
+  const imageById = useMemo(() => new Map(active.items.flatMap((i) => (i.imageUrl ? [[i.id, i.imageUrl] as const] : []))), [active]);
   const columns = useMemo<AnimatedListEntry[][]>(() => {
     const entries: AnimatedListEntry[] = active.items.map((item) => ({
       id: item.id,
@@ -106,6 +110,12 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
                 const entry = item as AnimatedListEntry;
                 return (
                   <div
+                    onMouseEnter={(e) => {
+                      const src = imageById.get(String(entry.id));
+                      if (src) setPeek({ src, x: e.clientX, y: e.clientY });
+                    }}
+                    onMouseMove={(e) => setPeek((p) => (p ? { ...p, x: e.clientX, y: e.clientY } : p))}
+                    onMouseLeave={() => setPeek(null)}
                     className={`group flex w-full min-w-0 items-baseline gap-6 rounded-2xl border px-5 py-4 transition-all duration-300 sm:px-6 ${
                       isSelected
                         ? 'border-burgundy/40 bg-white shadow-[0_10px_40px_rgba(107,23,48,0.14)]'
@@ -125,6 +135,35 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
           ))}
         </div>
       </div>
+      <PeekPhoto peek={peek} />
     </section>
+  );
+}
+
+/** Фото блюда рядом с курсором: плавно появляется поверх всего, пока наведён мышью пункт меню. */
+function PeekPhoto({ peek }: { peek: { src: string; x: number; y: number } | null }) {
+  const [last, setLast] = useState(peek);
+  if (peek && peek !== last) setLast(peek);
+  if (typeof document === 'undefined' || !last) return null;
+  const W = 300;
+  const H = 210;
+  const left = Math.min(last.x + 28, window.innerWidth - W - 16);
+  const top = Math.max(16, Math.min(last.y - H / 2, window.innerHeight - H - 16));
+  return createPortal(
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed left-0 top-0 z-[90] overflow-hidden rounded-[1.4rem] border border-white/40 shadow-[0_24px_70px_rgba(0,0,0,0.35)]"
+      style={{
+        width: W,
+        height: H,
+        transform: `translate(${left}px, ${top}px) scale(${peek ? 1 : 0.92})`,
+        opacity: peek ? 1 : 0,
+        transition: 'opacity 0.28s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={last.src} alt="" className="size-full object-cover" />
+    </div>,
+    document.body
   );
 }
