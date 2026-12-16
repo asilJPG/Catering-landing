@@ -19,7 +19,7 @@ export const NAV = [
   { label: 'Портфолио', link: '#portfolio', pill: false },
   { label: 'Команда', link: '#team', pill: true },
   { label: 'Как проходит', link: '#process', pill: false },
-  { label: 'Цены', link: '#pricing', pill: true },
+  { label: 'Уровни', link: '#pricing', pill: true },
   { label: 'Отзывы', link: '#reviews', pill: true },
   { label: 'Журнал', link: '#journal', pill: false },
   { label: 'Контакты', link: '#contacts', pill: false },

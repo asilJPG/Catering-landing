@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Jost, Playfair_Display } from 'next/font/google';
 import AppShell from '@/components/global/AppShell';
+import { getMenu } from '@/lib/menu';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -32,11 +33,16 @@ export const viewport: Viewport = {
   themeColor: '#14050A',
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+  const { sections, formats } = await getMenu();
+  // В форму заявки идут только блюда и напитки (без посуды, мебели и персонала), без лишних полей.
+  const dishes = sections
+    .filter((s) => s.group === 'menu')
+    .map((s) => ({ id: s.id, title: s.title, items: s.items.map((i) => ({ id: i.id, name: i.name, note: i.note, formats: i.formats })) }));
   return (
     <html lang="ru" className={`${playfair.variable} ${jost.variable}`}>
       <body className="min-h-screen overflow-x-hidden">
-        <AppShell>{children}</AppShell>
+        <AppShell menu={{ sections: dishes, formats }}>{children}</AppShell>
       </body>
     </html>
   );

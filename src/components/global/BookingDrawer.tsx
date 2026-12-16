@@ -5,11 +5,17 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { Check, Minus, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import Calendar from '@/components/ui/Calendar';
-import { OCCASIONS, type BookingPayload } from '@/data/booking';
+import { OCCASIONS, OCCASION_FORMAT, type BookingPayload } from '@/data/booking';
 import { useClientValue, usePrefersReducedMotion } from '@/lib/hooks';
 import { useBooking } from './BookingProvider';
 
-const STEPS = ['Повод', 'Дата и гости', 'Контакты'] as const;
+const STEPS = ['Повод', 'Дата и гости', 'Меню', 'Контакты'] as const;
+const COMMENT_MAX = 1000; // столько принимает CRM
+
+export type BookingMenu = {
+  sections: { id: string; title: string; items: { id: string; name: string; note?: string; formats?: string[] }[] }[];
+  formats: { id: string; label: string }[];
+};
 
 type Form = Required<Pick<BookingPayload, 'occasion' | 'date' | 'guests' | 'name' | 'phone' | 'comment'>> & {
   website: string;
@@ -30,7 +36,7 @@ function validate(step: number, f: Form, minDate: string): Errors {
     else if (minDate && f.date < minDate) e.date = 'Эта дата уже прошла';
     if (!Number.isFinite(f.guests) || f.guests < 1) e.guests = 'Укажите число гостей';
   }
-  if (step === 2) {
+  if (step === 3) {
     if (f.name.trim().length < 2) e.name = 'Укажите имя';
     if (f.phone.replace(/\D/g, '').length < 9) e.phone = 'Укажите телефон';
   }
@@ -40,7 +46,7 @@ function validate(step: number, f: Form, minDate: string): Errors {
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-export default function BookingDrawer() {
+export default function BookingDrawer({ menu }: { menu: BookingMenu }) {
   const { isOpen, close, preset } = useBooking();
   const reduced = usePrefersReducedMotion();
 
@@ -61,7 +67,7 @@ export default function BookingDrawer() {
             className="absolute inset-0 h-full w-full cursor-default bg-ink/70 backdrop-blur-sm"
             onClick={close}
           />
-          <DrawerPanel key={preset.occasion ?? 'none'} initialOccasion={preset.occasion ?? ''} onClose={close} reduced={reduced} />
+          <DrawerPanel key={preset.occasion ?? 'none'} menu={menu} initialOccasion={preset.occasion ?? ''} onClose={close} reduced={reduced} />
         </motion.div>
       ) : null}
     </AnimatePresence>
@@ -69,10 +75,12 @@ export default function BookingDrawer() {
 }
 
 function DrawerPanel({
+  menu,
   initialOccasion,
   onClose,
   reduced,
 }: {
+  menu: BookingMenu;
   initialOccasion: string;
   onClose: () => void;
   reduced: boolean;
@@ -82,6 +90,8 @@ function DrawerPanel({
   const [step, setStep] = useState(0);
   const [showErrors, setShowErrors] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
+  const [picked, setPicked] = useState<string[]>([]); // названия выбранных блюд, по порядку выбора
+  const [dishTab, setDishTab] = useState('');
   const [form, setForm] = useState<Form>({
     occasion: initialOccasion,
     date: '',
@@ -157,7 +167,7 @@ function DrawerPanel({
       const res = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form satisfies BookingPayload),
+        body: JSON.stringify({ ...form, comment: withMenu(form.comment, picked) } satisfies BookingPayload),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
       setStatus(res.ok && data.ok ? 'sent' : 'error');
@@ -222,7 +232,7 @@ function DrawerPanel({
             </span>
             <p className="text-lg leading-relaxed text-ivory/80">
               {form.name.trim().split(' ')[0]}, мы получили заявку: {form.occasion.toLowerCase()},{' '}
-              {form.guests} гостей. Свяжемся по номеру {form.phone}, уточним детали и пришлём смету.
+              {form.guests} гостей{picked.length ? `, выбрано блюд: ${picked.length}` : ''}. Свяжемся по номеру {form.phone}, уточним детали и пришлём смету.
             </p>
             <Button onClick={onClose}>Закрыть</Button>
           </div>
@@ -298,6 +308,22 @@ function DrawerPanel({
             ) : null}
 
             {step === 2 ? (
+              <MenuStep
+                menu={menu}
+                occasion={form.occasion}
+                picked={picked}
+                tab={dishTab}
+                setTab={setDishTab}
+                toggle={(name) =>
+                  setPicked((p) => {
+                    if (p.includes(name)) return p.filter((x) => x !== name);
+                    return withMenu(form.comment, [...p, name]).length <= COMMENT_MAX ? [...p, name] : p;
+                  })
+                }
+              />
+            ) : null}
+
+            {step === 3 ? (
               <div className="flex flex-col gap-6">
                 <Field label="Имя" htmlFor="b-name" error={err('name')}>
                   <input
@@ -370,7 +396,7 @@ function DrawerPanel({
             Назад
           </Button>
           {step < STEPS.length - 1 ? (
-            <Button onClick={next}>Далее</Button>
+            <Button onClick={next}>{step === 2 && picked.length === 0 ? 'Пропустить' : 'Далее'}</Button>
           ) : (
             <Button onClick={submit} disabled={status === 'sending'}>
               {status === 'sending' ? 'Отправляем…' : status === 'error' ? 'Повторить' : 'Отправить'}
@@ -412,5 +438,112 @@ function FieldError({ children, className = '' }: { children: ReactNode; classNa
     <p role="alert" className={`text-[0.95rem] text-red-300 ${className}`}>
       {children}
     </p>
+  );
+}
+
+/** Пожелания клиента + выбранные блюда одной строкой (CRM принимает до 1000 знаков). */
+function withMenu(comment: string, picked: string[]): string {
+  const base = comment.trim();
+  if (picked.length === 0) return base;
+  return `${base ? `${base}\n` : ''}Меню: ${picked.join('; ')}`;
+}
+
+/** Необязательный шаг: блюда, подходящие под выбранный повод. Можно ничего не выбирать. */
+function MenuStep({
+  menu,
+  occasion,
+  picked,
+  tab,
+  setTab,
+  toggle,
+}: {
+  menu: BookingMenu;
+  occasion: string;
+  picked: string[];
+  tab: string;
+  setTab: (id: string) => void;
+  toggle: (name: string) => void;
+}) {
+  const formatId = OCCASION_FORMAT[occasion] ?? null;
+  const formatLabel = menu.formats.find((f) => f.id === formatId)?.label;
+  const sections = menu.sections
+    .map((s) => ({ ...s, items: s.items.filter((i) => !formatId || !i.formats || i.formats.includes(formatId)) }))
+    .filter((s) => s.items.length > 0);
+  const active = sections.find((s) => s.id === tab) ?? sections[0];
+
+  if (!active) {
+    return <p className="text-[1.05rem] leading-relaxed text-ivory/80">Меню подберём вместе по телефону — этот шаг можно пропустить.</p>;
+  }
+
+  return (
+    <div className="flex flex-col gap-5">
+      <p className="text-[0.95rem] leading-relaxed text-ivory/80">
+        Необязательно: отметьте блюда{formatLabel ? ` для формата «${formatLabel}»` : ''}, которые вам нравятся, — менеджер учтёт их в смете.
+        Можно пропустить.
+      </p>
+
+      <div role="tablist" aria-label="Разделы меню" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:-mx-9 sm:px-9 [scrollbar-width:none]">
+        {sections.map((s) => {
+          const on = s.id === active.id;
+          const count = s.items.filter((i) => picked.includes(i.name)).length;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setTab(s.id)}
+              className={`shrink-0 rounded-full border px-4 py-2 text-[0.9rem] transition-colors ${
+                on ? 'border-gold bg-gold/10 text-gold' : 'border-line text-ivory/80 hover:border-gold/60'
+              }`}
+            >
+              {s.title}
+              {count ? <span className="ml-1.5 text-gold">· {count}</span> : null}
+            </button>
+          );
+        })}
+      </div>
+
+      <ul className="flex flex-col gap-2">
+        {active.items.map((item) => {
+          const on = picked.includes(item.name);
+          return (
+            <li key={item.id}>
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={on}
+                onClick={() => toggle(item.name)}
+                className={`flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
+                  on ? 'border-gold bg-gold/10' : 'border-line hover:border-gold/60'
+                }`}
+              >
+                <span
+                  className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border ${
+                    on ? 'border-gold bg-gold text-ink' : 'border-ivory/40'
+                  }`}
+                  aria-hidden="true"
+                >
+                  {on ? <Check className="size-3.5" /> : null}
+                </span>
+                <span className="min-w-0">
+                  <span className={`block text-[1rem] leading-snug ${on ? 'text-gold' : 'text-ivory'}`}>{item.name}</span>
+                  {item.note ? <span className="mt-0.5 block text-[0.88rem] leading-snug text-ivory/70">{item.note}</span> : null}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      {picked.length > 0 ? (
+        <p className="text-[0.9rem] text-ivory/70">
+          Выбрано: {picked.length}.{' '}
+          <button type="button" onClick={() => picked.slice().forEach(toggle)} className="text-gold underline underline-offset-4">
+            Очистить
+          </button>
+        </p>
+      ) : null}
+    </div>
   );
 }

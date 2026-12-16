@@ -5,7 +5,6 @@ import AnimatedList, { type AnimatedListEntry } from '@/components/reactbits/Ani
 import { SectionHead } from '@/components/ui/SectionHead';
 import type { PriceSection } from '@/data/menu';
 import type { MenuFormat } from '@/lib/menu';
-import { formatPrice } from '@/lib/format';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
 export default function MenuSection({ sections: all, formats }: { sections: PriceSection[]; formats: MenuFormat[] }) {
@@ -34,7 +33,6 @@ export default function MenuSection({ sections: all, formats }: { sections: Pric
       id: item.id,
       title: item.name,
       description: [item.note, item.unit].filter(Boolean).join(' · '),
-      meta: formatPrice(item.price),
     }));
     const half = Math.ceil(entries.length / 2);
     return [entries.slice(0, half), entries.slice(half)].filter((c) => c.length > 0);
@@ -60,9 +58,9 @@ export default function MenuSection({ sections: all, formats }: { sections: Pric
       <div className="mx-auto max-w-[96rem]">
         <SectionHead
           tone="light"
-          eyebrow="Меню и цены"
+          eyebrow="Меню"
           title="Что будет *на столе*"
-          text="Цены средние; точную смету подготовим по заявке."
+          text="Выберите формат события — покажем подходящие блюда."
         />
 
         {formats.length > 0 ? (
@@ -143,7 +141,7 @@ export default function MenuSection({ sections: all, formats }: { sections: Pric
                 const entry = item as AnimatedListEntry;
                 return (
                   <div
-                    className={`group flex w-full min-w-0 items-baseline justify-between gap-6 rounded-2xl border px-5 py-4 transition-all duration-300 sm:px-6 ${
+                    className={`group flex w-full min-w-0 items-baseline gap-6 rounded-2xl border px-5 py-4 transition-all duration-300 sm:px-6 ${
                       isSelected
                         ? 'border-burgundy/40 bg-white shadow-[0_10px_40px_rgba(107,23,48,0.14)]'
                         : 'border-ink/15 bg-white/70 hover:border-burgundy/30 hover:bg-white hover:shadow-[0_10px_40px_rgba(107,23,48,0.12)]'
@@ -155,7 +153,6 @@ export default function MenuSection({ sections: all, formats }: { sections: Pric
                         <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/82">{entry.description}</p>
                       ) : null}
                     </div>
-                    <p className="shrink-0 whitespace-nowrap text-right font-sans text-[1.15rem] font-semibold tabular-nums text-burgundy">{entry.meta}</p>
                   </div>
                 );
               }}

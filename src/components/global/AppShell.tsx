@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import BookingDrawer from './BookingDrawer';
+import BookingDrawer, { type BookingMenu } from './BookingDrawer';
 import BrandMark from './BrandMark';
 import { BookingProvider } from './BookingProvider';
 import { LoaderProvider } from './LoaderProvider';
@@ -14,13 +14,13 @@ import SiteMenu from './SiteMenu';
 /** Страницы-черновики, которые живут отдельно от лендинга: без лоадера, меню и летающего логотипа. */
 const BARE_PAGES = ['/konstruktor'];
 
-export default function AppShell({ children }: { children: ReactNode }) {
+export default function AppShell({ children, menu }: { children: ReactNode; menu: BookingMenu }) {
   const pathname = usePathname();
   if (BARE_PAGES.some((p) => pathname === p || pathname?.startsWith(`${p}/`))) {
     return (
       <BookingProvider>
         {children}
-        <BookingDrawer />
+        <BookingDrawer menu={menu} />
       </BookingProvider>
     );
   }
@@ -44,7 +44,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <BrandMark />
         <SiteMenu />
         {children}
-        <BookingDrawer />
+        <BookingDrawer menu={menu} />
       </BookingProvider>
     </LoaderProvider>
   );

@@ -7,6 +7,16 @@ export const OCCASIONS = [
   'Другое',
 ] as const;
 
+/** Повод → формат в CRM (id форматов из /landing/menu). Для «Другое» формата нет: показываем всё меню. */
+export const OCCASION_FORMAT: Record<string, string | null> = {
+  'Свадьба': 'banquet',
+  'Банкет / юбилей': 'banquet',
+  'Корпоратив': 'banquet',
+  'Фуршет / презентация': 'buffet',
+  'Кофе-брейк / конференция': 'coffee_break',
+  'Другое': null,
+};
+
 export type BookingPayload = {
   occasion: string;
   date: string; // YYYY-MM-DD
