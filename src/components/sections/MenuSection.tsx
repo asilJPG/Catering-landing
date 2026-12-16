@@ -1,7 +1,6 @@
 'use client';
 
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
-import { createPortal } from 'react-dom';
 import AnimatedList, { type AnimatedListEntry } from '@/components/reactbits/AnimatedList';
 import { SectionHead } from '@/components/ui/SectionHead';
 import type { PriceSection } from '@/data/menu';
@@ -14,8 +13,6 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
   const reduced = usePrefersReducedMotion();
   const baseId = useId();
   const [activeId, setActiveId] = useState(all[0].id);
-  // Фото блюда, которое показываем рядом с курсором (поверх всей страницы)
-  const [peek, setPeek] = useState<{ src: string; x: number; y: number } | null>(null);
   const PRICE_SECTIONS = all;
   const active = PRICE_SECTIONS.find((s) => s.id === activeId) ?? PRICE_SECTIONS[0];
 
@@ -113,22 +110,30 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
                 const entry = item as AnimatedListEntry;
                 return (
                   <div
-                    onMouseEnter={(e) => {
-                      const src = imageById.get(String(entry.id));
-                      if (src) setPeek({ src, x: e.clientX, y: e.clientY });
-                    }}
-                    onMouseMove={(e) => setPeek((p) => (p ? { ...p, x: e.clientX, y: e.clientY } : p))}
-                    onMouseLeave={() => setPeek(null)}
-                    className={`group flex w-full min-w-0 items-baseline gap-6 rounded-2xl border px-5 py-4 transition-all duration-300 sm:px-6 ${
+                    tabIndex={0}
+                    className={`group relative flex min-h-[5.5rem] w-full min-w-0 flex-col justify-end overflow-hidden rounded-2xl border px-5 py-4 outline-none transition-[min-height,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:min-h-[13.5rem] focus-visible:min-h-[13.5rem] sm:px-6 ${
                       isSelected
                         ? 'border-burgundy/40 bg-white shadow-[0_10px_40px_rgba(107,23,48,0.14)]'
                         : 'border-ink/15 bg-white/70 hover:border-burgundy/30 hover:bg-white hover:shadow-[0_10px_40px_rgba(107,23,48,0.12)]'
                     }`}
                   >
-                    <div className="min-w-0">
-                      <p className="font-display text-[1.3rem] font-medium leading-snug text-ink">{entry.title}</p>
+                    {/* Фото блюда на весь фон карточки: проявляется при наведении */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={imageById.get(String(entry.id)) ?? NO_PHOTO}
+                      alt=""
+                      loading="lazy"
+                      className="pointer-events-none absolute inset-0 size-full scale-105 object-cover opacity-0 transition-[opacity,transform] duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-black/55 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    <div className="relative min-w-0">
+                      <p className="font-display text-[1.3rem] font-medium leading-snug text-ink transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">
+                        {entry.title}
+                      </p>
                       {entry.description ? (
-                        <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/82">{entry.description}</p>
+                        <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/82 transition-colors duration-300 group-hover:text-white/90 group-focus-visible:text-white/90">
+                          {entry.description}
+                        </p>
                       ) : null}
                     </div>
                   </div>
@@ -138,35 +143,6 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
           ))}
         </div>
       </div>
-      <PeekPhoto peek={peek} />
     </section>
-  );
-}
-
-/** Фото блюда рядом с курсором: плавно появляется поверх всего, пока наведён мышью пункт меню. */
-function PeekPhoto({ peek }: { peek: { src: string; x: number; y: number } | null }) {
-  const [last, setLast] = useState(peek);
-  if (peek && peek !== last) setLast(peek);
-  if (typeof document === 'undefined' || !last) return null;
-  const W = 300;
-  const H = 210;
-  const left = Math.min(last.x + 28, window.innerWidth - W - 16);
-  const top = Math.max(16, Math.min(last.y - H / 2, window.innerHeight - H - 16));
-  return createPortal(
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[90] overflow-hidden rounded-[1.4rem] border border-white/40 shadow-[0_24px_70px_rgba(0,0,0,0.35)]"
-      style={{
-        width: W,
-        height: H,
-        transform: `translate(${left}px, ${top}px) scale(${peek ? 1 : 0.92})`,
-        opacity: peek ? 1 : 0,
-        transition: 'opacity 0.28s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)',
-      }}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={last.src} alt="" className="size-full object-cover" />
-    </div>,
-    document.body
   );
 }
