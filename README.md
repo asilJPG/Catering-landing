@@ -50,10 +50,10 @@ npm run lint
 
 ## Логотип
 
-Логотип AYYOM Catering (слоновая кость и золото, прозрачный фон) — `public/assets/logo.png`.
+Логотип AYYOM Catering (слоновая кость и золото, прозрачный фон) — `public/assets/logo.svg`.
 Он подключён через `src/components/brand/Logo.tsx` в загрузчике, навигации, мобильном меню и подвале.
 Фавикон — `src/app/icon.png` (буква A). На первом экране логотип большой и по центру (`BrandMark`), золотая волна под надписью переливается
-(слои `logo-base.png` и `logo-swoosh.png`); при прокрутке он уменьшается и переезжает в шапку.
+(слои `logo-base.svg` и `logo-swoosh.svg`); при прокрутке он уменьшается и переезжает в шапку.
 
 ## Заявки: CRM и Telegram
 

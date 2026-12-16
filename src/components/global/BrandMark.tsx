@@ -83,17 +83,25 @@ export default function BrandMark() {
         return () => window.removeEventListener('resize', onResize);
       });
 
-      // «Меньше движения»: логотип сразу стоит в шапке, на первом экране его нет.
+      // «Меньше движения»: на первом экране большой логотип стоит статично (в Hero), а в шапке
+      // логотип появляется, только когда пролистали ниже первого экрана.
       mm.add('(prefers-reduced-motion: reduce)', () => {
         const place = () => {
           const d = dock();
           el.style.width = `${d.w}px`;
-          gsap.set(el, { transformOrigin: '0 0', x: d.x, y: d.y, scale: 1, opacity: 1 });
-          root.style.setProperty('--dock', '1');
+          gsap.set(el, { transformOrigin: '0 0', x: d.x, y: d.y, scale: 1 });
+          const past = window.scrollY > window.innerHeight * 0.5;
+          el.style.opacity = past ? '1' : '0';
+          el.style.pointerEvents = past ? 'auto' : 'none';
+          root.style.setProperty('--dock', past ? '1' : '0');
         };
         place();
         window.addEventListener('resize', place);
-        return () => window.removeEventListener('resize', place);
+        window.addEventListener('scroll', place, { passive: true });
+        return () => {
+          window.removeEventListener('resize', place);
+          window.removeEventListener('scroll', place);
+        };
       });
 
       return () => root.style.removeProperty('--dock');
@@ -109,7 +117,7 @@ export default function BrandMark() {
       className="fixed left-0 top-0 z-[55] block opacity-0 will-change-transform"
     >
       <span className="relative block w-full" style={{ aspectRatio: '1132 / 332' }}>
-        <Image src="/assets/logo-base.png" alt="" fill priority sizes="(min-width: 1024px) 704px, 86vw" className="object-contain" />
+        <Image src="/assets/logo-base.svg" alt="" fill priority sizes="(min-width: 1024px) 704px, 86vw" className="object-contain" />
         <span className={`brand-swoosh ${ready ? 'brand-swoosh-in' : ''}`} aria-hidden="true" />
       </span>
     </a>

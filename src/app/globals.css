@@ -3,9 +3,9 @@
 /* Палитра AYYOM. По умолчанию сайт светлый; тёмные блоки помечены классом .theme-dark и
    получают исходные бордово-чёрные значения. Меняются здесь — обновятся по всему сайту. */
 @theme {
-  --color-ink: #fbf6ec; /* фон страницы */
-  --color-wine: #f3eada; /* карточки и подложки */
-  --color-wine-2: #eadcc3; /* приподнятые поверхности */
+  --color-ink: #ebdcc6; /* фон страницы */
+  --color-wine: #f2e7d4; /* карточки и подложки */
+  --color-wine-2: #e1cfb2; /* приподнятые поверхности */
   --color-gold: #6b1730; /* акцент: бордовый */
   --color-gold-soft: #8c2a48; /* акцент при наведении */
   --color-ivory: #2a0d17; /* основной текст */
@@ -19,16 +19,16 @@
   --font-sans: var(--font-jost), system-ui, sans-serif;
 }
 
-/* Тёмный блок: исходная палитра бордо + золото */
+/* Тёмный блок: глубокий изумруд + шампань; на бежевых блоках акцент остаётся бордовым */
 .theme-dark {
-  --color-ink: #14050a;
-  --color-wine: #1d070e;
-  --color-wine-2: #2a0d17;
-  --color-gold: #c9a46a;
-  --color-gold-soft: #e3c99a;
-  --color-ivory: #efe3d0;
+  --color-ink: #0b2a21;
+  --color-wine: #0f3329;
+  --color-wine-2: #164236;
+  --color-gold: #d9bd84;
+  --color-gold-soft: #ecd9ab;
+  --color-ivory: #f1e9d8;
   --color-burgundy: #6b1730;
-  --color-line: rgb(201 164 106 / 0.22);
+  --color-line: rgb(217 189 132 / 0.24);
   color: var(--color-ivory);
 }
 
@@ -105,17 +105,17 @@ body {
 .brand-swoosh {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: url('/assets/logo-swoosh.png');
-  mask-image: url('/assets/logo-swoosh.png');
+  -webkit-mask-image: url('/assets/logo-swoosh.svg');
+  mask-image: url('/assets/logo-swoosh.svg');
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
-  background: linear-gradient(100deg, #7a5a2e 0%, #c9a46a 30%, #fff3d1 50%, #c9a46a 70%, #7a5a2e 100%);
+  background: linear-gradient(100deg, #8a6a3a 0%, #d9bd84 30%, #fff6dc 50%, #d9bd84 70%, #8a6a3a 100%);
   background-size: 260% 100%;
   transform-origin: 50% 70%;
   clip-path: inset(0 100% 0 0);
   animation:
-    ayyom-shimmer 3.8s linear infinite,
-    ayyom-wave 5.5s ease-in-out infinite;
+    ayyom-shimmer 3s linear infinite,
+    ayyom-wave 4.2s ease-in-out infinite;
 }
 .brand-swoosh-in {
   clip-path: inset(0 0 0 0);
@@ -134,8 +134,14 @@ body {
   100% {
     transform: translateY(0) scaleY(1);
   }
+  25% {
+    transform: translate(-1.2%, -6%) rotate(-1.1deg) scaleY(1.22);
+  }
   50% {
-    transform: translateY(-4%) scaleY(1.14);
+    transform: translate(0, -2%) rotate(0deg) scaleY(0.92);
+  }
+  75% {
+    transform: translate(1.2%, 5%) rotate(1.1deg) scaleY(1.18);
   }
 }
 

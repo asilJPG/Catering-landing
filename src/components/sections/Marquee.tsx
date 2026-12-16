@@ -11,7 +11,7 @@ export default function Marquee() {
   return (
     <section
       aria-label="Что мы делаем"
-      className="theme-dark relative z-10 -mt-12 overflow-hidden rounded-t-[2.5rem] border-t border-line bg-wine py-7 lg:rounded-t-[3.5rem]"
+      className="theme-dark relative z-10 -mt-12 overflow-hidden rounded-t-[2.5rem] border-t border-line bg-wine py-6 lg:rounded-t-[3.5rem]"
     >
       {reduced ? (
         <p className="px-5 text-center font-display text-lg uppercase tracking-[0.3em] text-gold">{ROW}</p>
@@ -19,7 +19,7 @@ export default function Marquee() {
         <ScrollVelocity
           texts={[ROW]}
           velocity={45}
-          color="#C9A46A"
+          color="#D9BD84"
           fontSize="clamp(1.05rem, 1.7vw, 1.5rem)"
           fontWeight={400}
           gap={36}

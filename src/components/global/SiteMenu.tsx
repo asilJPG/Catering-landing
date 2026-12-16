@@ -21,10 +21,10 @@ export default function SiteMenu() {
       socialItems={socials}
       displaySocials={socials.length > 0}
       displayItemNumbering
-      colors={['#2A0D17', '#1D070E']}
-      accentColor="#C9A46A"
-      menuButtonColor="#EFE3D0"
-      openMenuButtonColor="#C9A46A"
+      colors={['#164236', '#0F3329']}
+      accentColor="#D9BD84"
+      menuButtonColor="#F1E9D8"
+      openMenuButtonColor="#D9BD84"
       changeMenuColorOnOpen
       closeOnClickAway
       logoUrl={TRANSPARENT_PIXEL}
