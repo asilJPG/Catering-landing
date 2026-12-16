@@ -182,6 +182,8 @@ function DrawerPanel({
   const slide = reduced ? { duration: 0 } : { type: 'tween' as const, ease: [0.22, 1, 0.36, 1] as const, duration: 0.5 };
 
   return (
+    <>
+      {status !== 'sent' ? <StepHint step={step} reduced={reduced} /> : null}
     <motion.aside
       ref={panelRef}
       role="dialog"
@@ -189,7 +191,7 @@ function DrawerPanel({
       aria-labelledby={titleId}
       tabIndex={-1}
       onKeyDown={onKeyDown}
-      className="absolute inset-y-0 right-0 flex w-full flex-col overflow-hidden border-l border-line bg-wine text-ivory outline-none sm:w-[30rem]"
+      className="absolute inset-y-0 right-0 flex w-full flex-col overflow-hidden border-l border-line bg-wine text-ivory outline-none sm:w-[max(30rem,40vw)]"
       initial={{ x: '100%' }}
       animate={{ x: 0 }}
       exit={{ x: '100%' }}
@@ -427,6 +429,60 @@ function DrawerPanel({
         </footer>
       ) : null}
     </motion.aside>
+    </>
+  );
+}
+
+const HINTS = [
+  { title: 'Здесь нужно выбрать повод', text: 'Свадьба, банкет, фуршет — от этого зависят подача и меню.' },
+  { title: 'Укажите дату и число гостей', text: 'Примерная дата подойдёт, точное время уточним при связи.' },
+  { title: 'Меню — по желанию', text: 'Отметьте блюда и количество или нажмите «Пропустить»: подберём вместе.' },
+  { title: 'Оставьте, как с вами связаться', text: 'Имя и телефон: перезвоним и обсудим детали события.' },
+] as const;
+
+/** Подсказка на размытом фоне слева от окна: стрелка к текущему шагу. На каждом шаге сменяется новой. */
+function StepHint({ step, reduced }: { step: number; reduced: boolean }) {
+  const hint = HINTS[step];
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute right-[calc(max(30rem,40vw)+2rem)] top-40 z-10 hidden w-[min(32rem,calc(60vw-6rem))] sm:block"
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step}
+          className="text-right"
+          initial={reduced ? false : { opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, x: 24 }}
+          transition={{ duration: reduced ? 0 : 0.4, delay: reduced ? 0 : 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="font-display text-[clamp(2rem,3.3vw,3.4rem)] leading-tight text-ivory">{hint.title}</p>
+          <p className="ml-auto mt-3 max-w-[28rem] text-[clamp(1.15rem,1.5vw,1.45rem)] leading-relaxed text-ivory/80">{hint.text}</p>
+          <svg viewBox="0 0 160 70" className="ml-auto mt-4 h-[7rem] w-60 text-gold" fill="none">
+            <motion.path
+              d="M6 62 C 36 64 62 60 78 48 C 96 34 92 8 74 10 C 56 12 56 40 80 42 C 104 44 126 34 142 14"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              initial={reduced ? false : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.45, ease: 'easeOut' }}
+            />
+            <motion.path
+              d="M125 20 L142 14 L138 32"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={reduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: reduced ? 0 : 0.2, delay: reduced ? 0 : 1.05 }}
+            />
+          </svg>
+        </motion.div>
+      </AnimatePresence>
+    </div>
   );
 }
 
