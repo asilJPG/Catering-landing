@@ -42,16 +42,16 @@ function normalize(raw: unknown): MenuData | null {
 /** Порядок разделов как на столе: закуски, салаты, горячее, фрукты, сладкое, напитки; затем посуда, мебель, персонал. */
 const ORDER: RegExp[] = [
   /ассорти|плато|нарезк/i,
-  /канап|брускет|закуск|тарталет/i,
+  /канап|брускет|тарталет/i,
   /салат/i,
+  /горячие закуски|горячая закуска/i,
   /горяч|основн/i,
   /фрукт|ягод/i,
   /орех|сладост|конфет/i,
   /десерт|торт|пирож/i,
-  /напит|бар|кофе|чай/i,
+  /напит|кофе|чай/i,
   /посуд|оборуд/i,
   /мебел|текстил/i,
-  /персонал|услуг|официант/i,
 ];
 function rank(s: PriceSection): number {
   const i = ORDER.findIndex((re) => re.test(s.title));
@@ -59,7 +59,9 @@ function rank(s: PriceSection): number {
   return i >= 0 ? i : s.group === 'menu' ? 7.5 : 99;
 }
 function sortSections(list: PriceSection[]): PriceSection[] {
-  return [...list].sort((a, b) => (a.group === b.group ? rank(a) - rank(b) : a.group === 'menu' ? -1 : 1));
+  // «Персонал» на сайте не показываем: это услуга, её считает менеджер.
+  return list
+    .filter((s) => !/персонал|официант/i.test(s.title)).sort((a, b) => (a.group === b.group ? rank(a) - rank(b) : a.group === 'menu' ? -1 : 1));
 }
 
 /** Меню из CRM, обновляется раз в минуту. Если CRM не отвечает — запасное меню из src/data/menu.ts. */

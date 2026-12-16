@@ -12,6 +12,8 @@ import { useBooking } from './BookingProvider';
 const STEPS = ['Повод', 'Дата и гости', 'Меню', 'Контакты'] as const;
 const COMMENT_MAX = 1000; // столько принимает CRM
 
+type Picked = { name: string; qty: number };
+
 export type BookingMenu = {
   sections: { id: string; title: string; items: { id: string; name: string; note?: string; formats?: string[] }[] }[];
   formats: { id: string; label: string }[];
@@ -90,7 +92,7 @@ function DrawerPanel({
   const [step, setStep] = useState(0);
   const [showErrors, setShowErrors] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
-  const [picked, setPicked] = useState<string[]>([]); // названия выбранных блюд, по порядку выбора
+  const [picked, setPicked] = useState<Picked[]>([]); // выбранные блюда с количеством, по порядку выбора
   const [dishTab, setDishTab] = useState('');
   const [form, setForm] = useState<Form>({
     occasion: initialOccasion,
@@ -314,10 +316,11 @@ function DrawerPanel({
                 picked={picked}
                 tab={dishTab}
                 setTab={setDishTab}
-                toggle={(name) =>
+                setQty={(name, qty) =>
                   setPicked((p) => {
-                    if (p.includes(name)) return p.filter((x) => x !== name);
-                    return withMenu(form.comment, [...p, name]).length <= COMMENT_MAX ? [...p, name] : p;
+                    const next = qty <= 0 ? p.filter((x) => x.name !== name) : p.some((x) => x.name === name) ? p.map((x) => (x.name === name ? { name, qty } : x)) : [...p, { name, qty }];
+                    // CRM принимает до 1000 знаков: сверх лимита выбор не растёт
+                    return qty > 0 && withMenu(form.comment, next).length > COMMENT_MAX ? p : next;
                   })
                 }
               />
@@ -442,10 +445,10 @@ function FieldError({ children, className = '' }: { children: ReactNode; classNa
 }
 
 /** Пожелания клиента + выбранные блюда одной строкой (CRM принимает до 1000 знаков). */
-function withMenu(comment: string, picked: string[]): string {
+function withMenu(comment: string, picked: Picked[]): string {
   const base = comment.trim();
   if (picked.length === 0) return base;
-  return `${base ? `${base}\n` : ''}Меню: ${picked.join('; ')}`;
+  return `${base ? `${base}\n` : ''}Меню: ${picked.map((x) => `${x.name} × ${x.qty}`).join('; ')}`;
 }
 
 /** Необязательный шаг: блюда, подходящие под выбранный повод. Можно ничего не выбирать. */
@@ -455,14 +458,14 @@ function MenuStep({
   picked,
   tab,
   setTab,
-  toggle,
+  setQty,
 }: {
   menu: BookingMenu;
   occasion: string;
-  picked: string[];
+  picked: Picked[];
   tab: string;
   setTab: (id: string) => void;
-  toggle: (name: string) => void;
+  setQty: (name: string, qty: number) => void;
 }) {
   const formatId = OCCASION_FORMAT[occasion] ?? null;
   const formatLabel = menu.formats.find((f) => f.id === formatId)?.label;
@@ -477,15 +480,14 @@ function MenuStep({
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="text-[0.95rem] leading-relaxed text-ivory/80">
-        Необязательно: отметьте блюда{formatLabel ? ` для формата «${formatLabel}»` : ''}, которые вам нравятся, — менеджер учтёт их в смете.
-        Можно пропустить.
+      <p className="text-[1rem] leading-relaxed text-ivory/80">
+        Хотите — выберите блюда и количество{formatLabel ? ` (формат «${formatLabel}»)` : ''}. Если пока не решили, нажмите «Пропустить»: меню подберём вместе.
       </p>
 
       <div role="tablist" aria-label="Разделы меню" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:-mx-9 sm:px-9 [scrollbar-width:none]">
         {sections.map((s) => {
           const on = s.id === active.id;
-          const count = s.items.filter((i) => picked.includes(i.name)).length;
+          const count = s.items.filter((i) => picked.some((x) => x.name === i.name)).length;
           return (
             <button
               key={s.id}
@@ -506,31 +508,54 @@ function MenuStep({
 
       <ul className="flex flex-col gap-2">
         {active.items.map((item) => {
-          const on = picked.includes(item.name);
+          const qty = picked.find((x) => x.name === item.name)?.qty ?? 0;
+          const on = qty > 0;
           return (
-            <li key={item.id}>
+            <li
+              key={item.id}
+              className={`flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors ${
+                on ? 'border-gold bg-gold/10' : 'border-line hover:border-gold/60'
+              }`}
+            >
               <button
                 type="button"
-                role="checkbox"
-                aria-checked={on}
-                onClick={() => toggle(item.name)}
-                className={`flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
-                  on ? 'border-gold bg-gold/10' : 'border-line hover:border-gold/60'
-                }`}
+                aria-pressed={on}
+                onClick={() => setQty(item.name, on ? 0 : 1)}
+                className="min-w-0 flex-1 text-left"
               >
-                <span
-                  className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border ${
-                    on ? 'border-gold bg-gold text-ink' : 'border-ivory/40'
-                  }`}
-                  aria-hidden="true"
-                >
-                  {on ? <Check className="size-3.5" /> : null}
-                </span>
-                <span className="min-w-0">
-                  <span className={`block text-[1rem] leading-snug ${on ? 'text-gold' : 'text-ivory'}`}>{item.name}</span>
-                  {item.note ? <span className="mt-0.5 block text-[0.88rem] leading-snug text-ivory/70">{item.note}</span> : null}
-                </span>
+                <span className={`block text-[1rem] leading-snug ${on ? 'text-gold' : 'text-ivory'}`}>{item.name}</span>
+                {item.note ? <span className="mt-0.5 block text-[0.88rem] leading-snug text-ivory/70">{item.note}</span> : null}
               </button>
+              {on ? (
+                <div className="flex shrink-0 items-center gap-2" role="group" aria-label={`Количество: ${item.name}`}>
+                  <button
+                    type="button"
+                    aria-label="Меньше"
+                    onClick={() => setQty(item.name, qty - 1)}
+                    className="grid size-8 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
+                  >
+                    <Minus className="size-3.5" />
+                  </button>
+                  <span className="w-7 text-center tabular-nums text-ivory" aria-live="polite">{qty}</span>
+                  <button
+                    type="button"
+                    aria-label="Больше"
+                    onClick={() => setQty(item.name, Math.min(99, qty + 1))}
+                    className="grid size-8 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
+                  >
+                    <Plus className="size-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  aria-label={`Добавить: ${item.name}`}
+                  onClick={() => setQty(item.name, 1)}
+                  className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-gold hover:bg-gold/10"
+                >
+                  <Plus className="size-3.5" />
+                </button>
+              )}
             </li>
           );
         })}
@@ -538,8 +563,8 @@ function MenuStep({
 
       {picked.length > 0 ? (
         <p className="text-[0.9rem] text-ivory/70">
-          Выбрано: {picked.length}.{' '}
-          <button type="button" onClick={() => picked.slice().forEach(toggle)} className="text-gold underline underline-offset-4">
+          Выбрано позиций: {picked.length}.{' '}
+          <button type="button" onClick={() => picked.forEach((x) => setQty(x.name, 0))} className="text-gold underline underline-offset-4">
             Очистить
           </button>
         </p>
