@@ -52,6 +52,10 @@ export default function Portfolio() {
           ))}
         </div>
 
+        {items.length === 0 && (
+          <p className="mt-10 text-[1.05rem] text-ivory/70">Фото этой категории скоро появятся.</p>
+        )}
+
         <div className="mt-10">
           <Masonry
             key={filter}

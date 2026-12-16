@@ -1,5 +1,5 @@
-// ЗАГЛУШКИ: замените картинки (public/slots/portfolio-XX.svg → свои фото, поправьте путь и размеры),
-// названия и категории — на реальные проекты.
+// Реальные фото событий лежат в public/portfolio. Чтобы добавить новое — положите файл туда
+// и добавьте строку в PORTFOLIO (путь, размеры, название, категория).
 export const PORTFOLIO_CATEGORIES = ['Свадьбы', 'Корпоративы', 'Фуршеты', 'Банкеты', 'Кофе-брейки'] as const;
 export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number];
 
@@ -13,48 +13,113 @@ export type PortfolioProject = {
   description: string;
 };
 
-const sizes: [number, number][] = [
-  [800, 1000],
-  [800, 600],
-  [800, 1200],
-  [800, 800],
-  [800, 700],
-  [800, 1100],
-  [800, 600],
-  [800, 900],
-  [800, 1000],
+export const PORTFOLIO: PortfolioProject[] = [
+  {
+    id: 1,
+    category: 'Банкеты',
+    img: '/portfolio/event-01.webp',
+    width: 1000,
+    height: 1778,
+    title: 'Банкетный стол',
+    description: 'Фрукты, закуски и напитки на круглом столе',
+  },
+  {
+    id: 2,
+    category: 'Банкеты',
+    img: '/portfolio/event-04.webp',
+    width: 960,
+    height: 1280,
+    title: 'Фруктовая ваза',
+    description: 'Фрукты, орехи и ягоды на золотом блюде',
+  },
+  {
+    id: 3,
+    category: 'Фуршеты',
+    img: '/portfolio/event-05.webp',
+    width: 589,
+    height: 1046,
+    title: 'Фуршетная линия',
+    description: 'Канапе, десерты и мармиты с горячим',
+  },
+  {
+    id: 4,
+    category: 'Банкеты',
+    img: '/portfolio/event-02.webp',
+    width: 1000,
+    height: 1778,
+    title: 'Сухофрукты и напитки',
+    description: 'Финики с орехами, инжир и прохладительные напитки',
+  },
+  {
+    id: 5,
+    category: 'Фуршеты',
+    img: '/portfolio/event-06.webp',
+    width: 590,
+    height: 1165,
+    title: 'Фуршет в зале',
+    description: 'Десерты, канапе и фрукты на ярусах',
+  },
+  {
+    id: 6,
+    category: 'Банкеты',
+    img: '/portfolio/event-07.webp',
+    width: 720,
+    height: 1280,
+    title: 'Длинный банкетный стол',
+    description: 'Закуски, фрукты и орехи на весь стол',
+  },
+  {
+    id: 7,
+    category: 'Банкеты',
+    img: '/portfolio/event-03.webp',
+    width: 1000,
+    height: 1778,
+    title: 'Сервировка стола',
+    description: 'Закуски, орехи, ягоды и посуда с золотой каймой',
+  },
+  {
+    id: 8,
+    category: 'Банкеты',
+    img: '/portfolio/event-08.webp',
+    width: 1000,
+    height: 1778,
+    title: 'Сырная тарелка',
+    description: 'Сыры, мёд, ягоды и свежая зелень',
+  },
+  {
+    id: 9,
+    category: 'Фуршеты',
+    img: '/portfolio/event-10.webp',
+    width: 720,
+    height: 1280,
+    title: 'Ярусы с канапе',
+    description: 'Закуски, эклеры и фруктовая композиция',
+  },
+  {
+    id: 10,
+    category: 'Банкеты',
+    img: '/portfolio/event-09.webp',
+    width: 960,
+    height: 1280,
+    title: 'Салат с хлебной корзинкой',
+    description: 'Говядина, овощи и укроп',
+  },
+  {
+    id: 11,
+    category: 'Фуршеты',
+    img: '/portfolio/event-11.webp',
+    width: 720,
+    height: 1280,
+    title: 'Тарталетки и эклеры',
+    description: 'Закуски с красной икрой и фрукты',
+  },
+  {
+    id: 12,
+    category: 'Фуршеты',
+    img: '/portfolio/event-12.webp',
+    width: 960,
+    height: 1280,
+    title: 'Канапе и шпажки',
+    description: 'Оливки, сыр, овощи и закуски в стаканчиках',
+  },
 ];
-const cats: PortfolioCategory[] = [
-  'Свадьбы',
-  'Фуршеты',
-  'Банкеты',
-  'Корпоративы',
-  'Кофе-брейки',
-  'Свадьбы',
-  'Корпоративы',
-  'Банкеты',
-  'Фуршеты',
-];
-
-// Фото со стоков Unsplash (бесплатная лицензия unsplash.com/license) — заменить на снимки своих событий.
-const photos = [
-  '1769812343531-cfe6bc93905e',
-  '1783949397986-87d4fbf2fbea',
-  '1763429338698-439aa108e7fb',
-  '1672826979217-7156a305acf5',
-  '1763647872237-c76e660cf38b',
-  '1511795409834-ef04bbd61622',
-  '1576842546422-60562b9242ae',
-  '1769812343462-84c46af1e156',
-  '1633424411431-5eb8d0e96488',
-];
-
-export const PORTFOLIO: PortfolioProject[] = sizes.map(([width, height], i) => ({
-  id: i + 1,
-  category: cats[i],
-  img: `https://images.unsplash.com/photo-${photos[i]}?auto=format&fit=crop&w=${width}&h=${height}&q=70`,
-  width,
-  height,
-  title: `Проект ${String(i + 1).padStart(2, '0')}`,
-  description: cats[i],
-}));
