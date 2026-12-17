@@ -1,11 +1,13 @@
 // Реальные фото событий лежат в public/portfolio. Чтобы добавить новое — положите файл туда
 // и добавьте строку в PORTFOLIO (путь, размеры, название, категория).
-export const PORTFOLIO_CATEGORIES = ['Свадьбы', 'Корпоративы', 'Фуршеты', 'Банкеты', 'Кофе-брейки'] as const;
+export const PORTFOLIO_CATEGORIES = ['Свадьбы', 'Корпоративы', 'Фуршеты', 'Банкеты', 'Кофе-брейки', 'Блюда'] as const;
 export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number];
 
 export type PortfolioProject = {
   id: number;
   category: PortfolioCategory;
+  /** Для видео — путь к ролику (mp4); тогда img не используется. */
+  video?: string;
   img: string;
   width: number;
   height: number;
@@ -121,5 +123,101 @@ export const PORTFOLIO: PortfolioProject[] = [
     height: 1280,
     title: 'Канапе и шпажки',
     description: 'Оливки, сыр, овощи и закуски в стаканчиках',
+  },
+  {
+    id: 13,
+    category: 'Банкеты',
+    img: '/portfolio/event-13.webp',
+    width: 960,
+    height: 1280,
+    title: 'Мясные тарелки',
+    description: 'Ассорти на золотых блюдах с цветами из редиса',
+  },
+  {
+    id: 14,
+    category: 'Блюда',
+    img: '/portfolio/event-14.webp',
+    width: 960,
+    height: 1280,
+    title: 'Микрозелень',
+    description: 'Свежая микрозелень для подачи',
+  },
+  {
+    id: 15,
+    category: 'Банкеты',
+    img: '/portfolio/event-15.webp',
+    width: 960,
+    height: 1280,
+    title: 'Сервис на открытой веранде',
+    description: 'Официант у фруктовой композиции',
+  },
+  {
+    id: 16,
+    category: 'Банкеты',
+    img: '/portfolio/event-16.webp',
+    width: 960,
+    height: 1280,
+    title: 'Накрытый стол на веранде',
+    description: 'Фрукты, орехи и сервировка на двоих',
+  },
+  {
+    id: 17,
+    category: 'Блюда',
+    video: '/portfolio/video-01.mp4',
+    img: '',
+    width: 464,
+    height: 848,
+    title: 'Фруктовое ассорти',
+    description: 'Фрукты на сервировочном блюде',
+  },
+  {
+    id: 18,
+    category: 'Блюда',
+    video: '/portfolio/video-02.mp4',
+    img: '',
+    width: 464,
+    height: 848,
+    title: 'Выпечка из тандыра',
+    description: 'Горячие лепёшки из тандыра',
+  },
+  {
+    id: 19,
+    category: 'Блюда',
+    video: '/portfolio/video-03.mp4',
+    img: '',
+    width: 464,
+    height: 848,
+    title: 'Фруктовая композиция',
+    description: 'Фрукты на золотом блюде',
+  },
+  {
+    id: 20,
+    category: 'Блюда',
+    video: '/portfolio/video-04.mp4',
+    img: '',
+    width: 464,
+    height: 848,
+    title: 'Подача мяса',
+    description: 'Горячее блюдо на тарелке с каймой',
+  },
+  {
+    id: 21,
+    category: 'Блюда',
+    video: '/portfolio/video-05.mp4',
+    img: '',
+    width: 464,
+    height: 848,
+    title: 'Нут с овощами',
+    description: 'Горячее блюдо на подаче',
+  },
+  {
+    id: 22,
+    category: 'Блюда',
+    video: '/portfolio/video-07.mp4',
+    img: '',
+    width: 464,
+    height: 848,
+    title: 'Бублики с кунжутом',
+    description: 'Свежая выпечка',
   },
 ];
