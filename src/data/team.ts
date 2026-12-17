@@ -9,7 +9,7 @@ export const TEAM = [
   },
   {
     id: 2,
-    name: "Машрабжанов Оллойор",
+    name: "Машрабжанов Оллоёр",
     role: "Менеджер",
     image: "/team/team-02.webp",
     position: "50% 42%",
@@ -23,13 +23,6 @@ export const TEAM = [
   },
   {
     id: 4,
-    name: "Официант",
-    role: "Сервис",
-    image: "/team/team-04.webp",
-    position: "55% 38%",
-  },
-  {
-    id: 5,
     name: "Официант",
     role: "Сервис",
     image: "/team/team-04.webp",
