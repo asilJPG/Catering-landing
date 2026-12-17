@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="Фото пока нет">
+  <rect width="300" height="400" fill="#1d070e"/>
+  <g fill="none" stroke="#c9a46a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <rect x="122" y="120" width="56" height="42" rx="8"/>
+    <circle cx="150" cy="141" r="11"/>
+    <path d="M136 120l5-8h18l5 8"/>
+  </g>
+  <text x="150" y="198" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#efe3d0">Фото пока нет</text>
+  <text x="150" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="4" fill="#c9a46a" fill-opacity=".8">AYYOM CATERING</text>
+</svg>

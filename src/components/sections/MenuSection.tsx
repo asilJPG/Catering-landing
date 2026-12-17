@@ -8,6 +8,7 @@ import { usePrefersReducedMotion } from '@/lib/hooks';
 
 /** Заглушка для блюд, у которых в CRM ещё нет фото. */
 const NO_PHOTO = '/assets/no-photo.svg';
+const NO_PHOTO_TALL = '/assets/no-photo-tall.svg';
 
 /** Отступ сверху под плавающую шапку сайта. */
 const HEADER_OFFSET = 104;
@@ -37,6 +38,8 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
 
   // Прайс в две колонки, как в «Ритуалах и ценах» референса: первая половина слева, вторая справа.
   const imageById = useMemo(() => new Map(active.items.map((i) => [i.id, i.imageUrl || NO_PHOTO] as const)), [active]);
+  // Напитки — в высоких стаканах и бокалах, поэтому показываем их вертикальными карточками 3:4
+  const tall = /^напитки$/i.test(active.title.trim());
   const columns = useMemo<AnimatedListEntry[][]>(() => {
     const entries: AnimatedListEntry[] = active.items.map((item) => ({
       id: item.id,
@@ -124,7 +127,31 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
           tabIndex={-1}
           className="mt-8 grid max-h-[min(calc(100svh-8rem),56rem)] gap-x-6 gap-y-2 overflow-y-auto overscroll-auto **:overscroll-auto rounded-[2rem] border border-ink/15 bg-ink/[0.04] p-3 sm:p-4 lg:grid-cols-2 [scrollbar-color:rgba(107,23,48,0.45)_transparent] [scrollbar-width:thin]"
         >
-          {columns.map((items, colIndex) => (
+          {tall ? (
+            <ul className="col-span-full grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {active.items.map((item) => (
+                <li
+                  key={item.id}
+                  tabIndex={0}
+                  className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-ink/15 outline-none focus-visible:border-burgundy/60"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.imageUrl || NO_PHOTO_TALL}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover object-center transition-transform duration-700 group-hover:scale-105 group-focus-visible:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                    <p className="font-display text-[1.15rem] font-medium leading-snug text-white sm:text-[1.3rem]">{item.name}</p>
+                    {item.unit ? <p className="mt-1 text-[0.9rem] leading-snug text-white/85">{item.unit}</p> : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {(tall ? [] : columns).map((items, colIndex) => (
             <AnimatedList
               key={`${active.id}-${colIndex}`}
               items={items}
