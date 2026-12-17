@@ -152,15 +152,6 @@ export const PORTFOLIO: PortfolioProject[] = [
     description: 'Официант у фруктовой композиции',
   },
   {
-    id: 16,
-    category: 'Банкеты',
-    img: '/portfolio/event-16.webp',
-    width: 960,
-    height: 1280,
-    title: 'Накрытый стол на веранде',
-    description: 'Фрукты, орехи и сервировка на двоих',
-  },
-  {
     id: 17,
     category: 'Блюда',
     video: '/portfolio/video-01.mp4',
@@ -219,5 +210,15 @@ export const PORTFOLIO: PortfolioProject[] = [
     height: 848,
     title: 'Бублики с кунжутом',
     description: 'Свежая выпечка',
+  },
+  {
+    id: 23,
+    category: 'Банкеты',
+    video: '/portfolio/video-08.mp4',
+    img: '',
+    width: 720,
+    height: 1280,
+    title: 'Банкетный стол в зале',
+    description: 'Длинный накрытый стол с горячими блюдами и закусками',
   },
 ];
