@@ -1,7 +1,6 @@
 import Footer from '@/components/sections/Footer';
 import Formats from '@/components/sections/Formats';
 import Hero from '@/components/sections/Hero';
-import Journal from '@/components/sections/Journal';
 import Marquee from '@/components/sections/Marquee';
 import MenuSection from '@/components/sections/MenuSection';
 import Portfolio from '@/components/sections/Portfolio';
@@ -25,7 +24,6 @@ export default async function Home() {
         <Process />
         <Pricing />
         <Reviews />
-        <Journal />
       </main>
       <Footer />
     </>

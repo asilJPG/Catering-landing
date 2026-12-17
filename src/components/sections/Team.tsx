@@ -51,10 +51,18 @@ export default function Team() {
                       onClick={() => setActive(i)}
                       className="absolute inset-0 z-10 hidden cursor-pointer lg:block"
                     />
-                    <p className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 [writing-mode:vertical-rl] rotate-180 whitespace-nowrap font-display text-2xl text-ivory lg:block">
-                      {m.name}
-                      <span className="ml-4 font-sans text-[0.9rem] uppercase tracking-[0.26em] text-gold">{m.role}</span>
-                    </p>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/5 bg-gradient-to-t from-ink/90 via-ink/55 to-transparent lg:block"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-6 hidden items-end justify-center gap-3 lg:flex">
+                      <p className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap text-[0.8rem] uppercase tracking-[0.28em] text-gold">
+                        {m.role}
+                      </p>
+                      <p className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap font-display text-[1.45rem] leading-none text-ivory">
+                        {m.name}
+                      </p>
+                    </div>
                   </>
                 ) : null}
 

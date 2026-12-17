@@ -23,11 +23,12 @@ export default function Footer() {
 
   return (
     <>
-      <footer id="contacts" className="theme-dark relative z-10 -mt-10 rounded-t-[2.5rem] bg-ink px-5 pb-10 pt-20 sm:px-10 lg:-mt-14 lg:rounded-t-[3.5rem] lg:px-14">
+      <footer id="contacts" className="theme-dark relative z-10 -mt-10 rounded-t-[2.5rem] bg-ink px-5 pb-6 pt-12 sm:px-10 lg:-mt-14 lg:rounded-t-[3.5rem] lg:px-14">
         <div className="mx-auto max-w-[96rem]">
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.1fr_0.8fr_1.4fr_1.2fr] lg:gap-10">
             <div className="text-gold">
-              <Logo className="w-52" />
+              <Logo className="w-40" />
+              <p className="mt-4 max-w-[16rem] text-[0.95rem] leading-snug text-ivory/70">Кейтеринг в Узбекистане: банкеты, фуршеты и кофе-брейки</p>
             </div>
 
             <FooterColumn title="Форматы">
@@ -40,7 +41,7 @@ export default function Footer() {
               ))}
             </FooterColumn>
 
-            <FooterColumn title="Разделы">
+            <FooterColumn title="Разделы" cols>
               {NAV.map((n) => (
                 <li key={n.link}>
                   <a href={n.link} className="hover:text-gold">
@@ -74,7 +75,7 @@ export default function Footer() {
             </FooterColumn>
           </div>
 
-          <p className="mt-16 border-t border-line pt-6 text-sm uppercase tracking-[0.24em] text-ivory/60">
+          <p className="mt-8 border-t border-line pt-4 text-sm uppercase tracking-[0.24em] text-ivory/60">
             © {year ?? ''} {SITE.name}
           </p>
         </div>
@@ -83,11 +84,11 @@ export default function Footer() {
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterColumn({ title, children, cols }: { title: string; children: React.ReactNode; cols?: boolean }) {
   return (
     <div>
       <h3 className="text-[0.9rem] uppercase tracking-[0.3em] text-gold">{title}</h3>
-      <ul className="mt-5 flex flex-col gap-3 text-[0.95rem] text-ivory/82">{children}</ul>
+      <ul className={`mt-4 text-[0.95rem] text-ivory/82 ${cols ? 'grid grid-cols-2 gap-x-6 gap-y-2.5' : 'flex flex-col gap-2.5'}`}>{children}</ul>
     </div>
   );
 }

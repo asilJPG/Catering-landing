@@ -21,7 +21,6 @@ export const NAV = [
   { label: "Как проходит", link: "#process", pill: false },
   { label: "Уровни", link: "#pricing", pill: true },
   { label: "Отзывы", link: "#reviews", pill: true },
-  { label: "Журнал", link: "#journal", pill: false },
   { label: "Контакты", link: "#contacts", pill: false },
 ];
 
