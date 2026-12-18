@@ -61,21 +61,6 @@ function useColumns() {
 /** Вертикальная карусель: колонки с фото и видео бесконечно уходят вверх, при наведении колонка замирает. */
 function RiseCarousel({ items }: { items: PortfolioProject[] }) {
   const cols = useColumns();
-  const boxRef = useRef<HTMLDivElement>(null);
-
-  // Видео играют только пока карусель видна на экране
-  useEffect(() => {
-    const box = boxRef.current;
-    if (!box) return;
-    const io = new IntersectionObserver(([entry]) => {
-      box.querySelectorAll('video').forEach((v) => {
-        if (entry.isIntersecting) void v.play().catch(() => {});
-        else v.pause();
-      });
-    });
-    io.observe(box);
-    return () => io.disconnect();
-  }, [items, cols]);
 
   const columns = useMemo(() => {
     const list: PortfolioProject[][] = Array.from({ length: Math.min(cols, Math.max(items.length, 1)) }, () => []);
@@ -87,7 +72,6 @@ function RiseCarousel({ items }: { items: PortfolioProject[] }) {
 
   return (
     <div
-      ref={boxRef}
       className="mt-10 grid h-[min(85svh,52rem)] gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_9%,#000_91%,transparent)]"
       style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
     >
@@ -115,16 +99,7 @@ function RiseCarousel({ items }: { items: PortfolioProject[] }) {
                   style={{ aspectRatio: `${p.width} / ${p.height}` }}
                 >
                   {p.video ? (
-                    <video
-                      src={p.video}
-                      muted
-                      loop
-                      autoPlay
-                      playsInline
-                      preload="metadata"
-                      aria-label={p.description}
-                      className="absolute inset-0 size-full object-cover"
-                    />
+                    <LazyVideo src={p.video} label={p.description} />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -145,5 +120,43 @@ function RiseCarousel({ items }: { items: PortfolioProject[] }) {
         );
       })}
     </div>
+  );
+}
+
+/** Видео не качается, пока не подъедет к экрану; вне экрана стоит на паузе. */
+function LazyVideo({ src, label }: { src: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          void v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={near ? src : undefined}
+      muted
+      loop
+      autoPlay
+      playsInline
+      preload="none"
+      aria-label={label}
+      className="absolute inset-0 size-full object-cover"
+    />
   );
 }
