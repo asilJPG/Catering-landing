@@ -98,7 +98,7 @@ export async function POST(request: Request) {
 type Delivery = 'ok' | 'failed' | 'off';
 
 // Боевой адрес CRM: так хватает одного секрета. Переопределяется переменной CRM_ORDERS_URL.
-const CRM_DEFAULT_URL = 'https://scintillating-minnow-984.eu-west-1.convex.site/landing/order';
+const CRM_DEFAULT_URL = 'https://catering-crm-two.vercel.app/landing/order';
 
 /** Заявка в CRM (Convex HTTP-эндпоинт /landing/order). Нужен CRM_ORDERS_SECRET (адрес — по умолчанию). */
 async function sendToCrm(d: BookingPayload): Promise<Delivery> {

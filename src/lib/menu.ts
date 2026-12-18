@@ -1,7 +1,7 @@
 import { cacheLife } from 'next/cache';
 import { PRICE_SECTIONS, type PriceSection } from '@/data/menu';
 
-const CRM_MENU_URL = process.env.CRM_MENU_URL ?? 'https://scintillating-minnow-984.eu-west-1.convex.site/landing/menu';
+const CRM_MENU_URL = process.env.CRM_MENU_URL ?? 'https://catering-crm-two.vercel.app/landing/menu';
 
 export type MenuFormat = { id: string; label: string };
 export type MenuData = { sections: PriceSection[]; formats: MenuFormat[]; source: 'crm' | 'fallback' };
