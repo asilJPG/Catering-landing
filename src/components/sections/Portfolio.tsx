@@ -2,13 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SectionHead } from '@/components/ui/SectionHead';
-import { PORTFOLIO, PORTFOLIO_CATEGORIES, type PortfolioProject } from '@/data/portfolio';
+import type { PortfolioProject } from '@/data/portfolio';
 
 const ALL = 'Все';
 
-export default function Portfolio() {
+export default function Portfolio({ items: all, categories }: { items: PortfolioProject[]; categories: string[] }) {
   const [filter, setFilter] = useState<string>(ALL);
-  const items = useMemo(() => PORTFOLIO.filter((p) => filter === ALL || p.category === filter), [filter]);
+  const items = useMemo(() => all.filter((p) => filter === ALL || p.category === filter), [all, filter]);
+
+  if (all.length === 0) return null;
 
   return (
     <section id="portfolio" className="bg-wine px-5 py-24 sm:px-10 lg:px-16 lg:py-36">
@@ -19,7 +21,7 @@ export default function Portfolio() {
         />
 
         <div role="group" aria-label="Фильтр по типу события" className="mt-10 flex flex-wrap gap-2">
-          {[ALL, ...PORTFOLIO_CATEGORIES].map((c) => (
+          {[ALL, ...categories].map((c) => (
             <button
               key={c}
               type="button"
@@ -104,14 +106,14 @@ function RiseCarousel({ items }: { items: PortfolioProject[] }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={p.img}
-                      alt={i < base.length ? p.description : ''}
+                      alt={i < base.length ? p.title || p.category : ''}
                       loading="lazy"
                       className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   )}
                   <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <p className="font-display text-[1.1rem] leading-snug text-white">{p.title}</p>
-                    <p className="text-[0.85rem] text-white/80">{p.category}</p>
+                    {p.title ? <p className="font-display text-[1.1rem] leading-snug text-white">{p.title}</p> : null}
+                    {p.category ? <p className="text-[0.85rem] text-white/80">{p.category}</p> : null}
                   </figcaption>
                 </figure>
               ))}

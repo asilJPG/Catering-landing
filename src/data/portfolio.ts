@@ -1,11 +1,10 @@
 // Реальные фото событий лежат в public/portfolio. Чтобы добавить новое — положите файл туда
 // и добавьте строку в PORTFOLIO (путь, размеры, название, категория).
 export const PORTFOLIO_CATEGORIES = ['Свадьбы', 'Корпоративы', 'Фуршеты', 'Банкеты', 'Кофе-брейки', 'Блюда'] as const;
-export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number];
-
 export type PortfolioProject = {
-  id: number;
-  category: PortfolioCategory;
+  id: number | string;
+  /** Название категории (как на кнопке фильтра). */
+  category: string;
   /** Для видео — путь к ролику (mp4); тогда img не используется. */
   video?: string;
   img: string;

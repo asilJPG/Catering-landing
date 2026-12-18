@@ -8,10 +8,11 @@ import Pricing from '@/components/sections/Pricing';
 import Process from '@/components/sections/Process';
 import Reviews from '@/components/sections/Reviews';
 import { getMenu } from '@/lib/menu';
+import { getPortfolio } from '@/lib/portfolio';
 import Team from '@/components/sections/Team';
 
 export default async function Home() {
-  const menu = await getMenu();
+  const [menu, portfolio] = await Promise.all([getMenu(), getPortfolio()]);
   return (
     <>
       <main id="main">
@@ -19,7 +20,7 @@ export default async function Home() {
         <Marquee />
         <Formats />
         <MenuSection sections={menu.sections} />
-        <Portfolio />
+        <Portfolio items={portfolio.items} categories={portfolio.categories} />
         <Team />
         <Process />
         <Pricing />
