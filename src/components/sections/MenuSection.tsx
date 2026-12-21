@@ -1,7 +1,8 @@
 'use client';
 
-import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import AnimatedList, { type AnimatedListEntry } from '@/components/reactbits/AnimatedList';
+import { getLenis } from '@/components/global/SmoothScroll';
 import { SectionHead } from '@/components/ui/SectionHead';
 import type { PriceSection } from '@/data/menu';
 import { usePrefersReducedMotion } from '@/lib/hooks';
@@ -13,18 +14,14 @@ const NO_PHOTO_TALL = '/assets/no-photo-tall.svg';
 /** Отступ сверху под плавающую шапку сайта. */
 const HEADER_OFFSET = 104;
 
-/** Плавно докручивает страницу, чтобы блок с блюдами целиком встал в экран под шапкой. */
+/** Плавно докручивает страницу (через Lenis, чтобы не бороться с его прокруткой), пока блок с блюдами не встанет в экран под шапкой. */
 function alignIntoView(el: HTMLElement) {
-  const from = window.scrollY;
-  const to = from + el.getBoundingClientRect().top - HEADER_OFFSET;
-  const start = performance.now();
-  const dur = 450;
-  const tick = (now: number) => {
-    const t = Math.min(1, (now - start) / dur);
-    window.scrollTo(0, from + (to - from) * (1 - Math.pow(1 - t, 3)));
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  const lenis = getLenis();
+  if (lenis) {
+    lenis.scrollTo(lenis.scroll + el.getBoundingClientRect().top - HEADER_OFFSET, { duration: 0.7, lock: true });
+  } else {
+    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - HEADER_OFFSET, behavior: 'smooth' });
+  }
 }
 
 export default function MenuSection({ sections: all }: { sections: PriceSection[] }) {
@@ -34,6 +31,35 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
   const panelRef = useRef<HTMLDivElement>(null);
   const alignedRef = useRef(false);
   const PRICE_SECTIONS = all;
+
+  // Колесо над панелью крутит саму панель; когда она дошла до края — отдаём колесо Lenis, он плавно едет дальше по странице.
+  // (Раньше панель стояла под data-lenis-prevent: страница в конце прокручивалась нативно и Lenis потом дёргал её назад.)
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      // Блок наполовину за краем экрана: при первом колесе под курсором ставим его в экран целиком
+      if (!alignedRef.current) {
+        const r = el.getBoundingClientRect();
+        if (r.top < HEADER_OFFSET - 8 || r.bottom > window.innerHeight) {
+          alignedRef.current = true;
+          alignIntoView(el);
+        }
+      }
+      const max = el.scrollHeight - el.clientHeight;
+      const canScroll = e.deltaY < 0 ? el.scrollTop > 0 : el.scrollTop < max - 1;
+      if (max > 0 && canScroll) e.stopPropagation();
+    };
+    const onLeave = () => {
+      alignedRef.current = false;
+    };
+    el.addEventListener('wheel', onWheel, { passive: true });
+    el.addEventListener('mouseleave', onLeave);
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('mouseleave', onLeave);
+    };
+  }, []);
   const active = PRICE_SECTIONS.find((s) => s.id === activeId) ?? PRICE_SECTIONS[0];
 
   // Прайс в две колонки, как в «Ритуалах и ценах» референса: первая половина слева, вторая справа.
@@ -110,22 +136,8 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${active.id}`}
           ref={panelRef}
-          onWheel={() => {
-            // Блок наполовину за краем экрана: при первом колесе под курсором ставим его в экран целиком
-            const el = panelRef.current;
-            if (!el || alignedRef.current) return;
-            const r = el.getBoundingClientRect();
-            if (r.top < HEADER_OFFSET - 8 || r.bottom > window.innerHeight) {
-              alignedRef.current = true;
-              alignIntoView(el);
-            }
-          }}
-          onMouseLeave={() => {
-            alignedRef.current = false;
-          }}
-          data-lenis-prevent
           tabIndex={-1}
-          className="mt-8 grid max-h-[min(calc(100svh-8rem),56rem)] gap-x-6 gap-y-2 overflow-y-auto overscroll-auto **:overscroll-auto rounded-[2rem] border border-ink/15 bg-ink/[0.04] p-3 sm:p-4 lg:grid-cols-2 [scrollbar-color:rgba(107,23,48,0.45)_transparent] [scrollbar-width:thin]"
+          className="mt-8 grid max-h-[min(calc(100svh-8rem),56rem)] gap-x-6 gap-y-2 overflow-y-auto overscroll-none **:overscroll-none rounded-[2rem] border border-ink/15 bg-ink/[0.04] p-3 sm:p-4 lg:grid-cols-2 [scrollbar-color:rgba(107,23,48,0.45)_transparent] [scrollbar-width:thin]"
         >
           {tall ? (
             <ul className="col-span-full grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
