@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import AnimatedList, { type AnimatedListEntry } from '@/components/reactbits/AnimatedList';
-import { getLenis } from '@/components/global/SmoothScroll';
 import { SectionHead } from '@/components/ui/SectionHead';
 import type { PriceSection } from '@/data/menu';
 import { usePrefersReducedMotion } from '@/lib/hooks';
@@ -11,25 +10,11 @@ import { usePrefersReducedMotion } from '@/lib/hooks';
 const NO_PHOTO = '/assets/no-photo.svg';
 const NO_PHOTO_TALL = '/assets/no-photo-tall.svg';
 
-/** Отступ сверху под плавающую шапку сайта. */
-const HEADER_OFFSET = 104;
-
-/** Плавно докручивает страницу (через Lenis, чтобы не бороться с его прокруткой), пока блок с блюдами не встанет в экран под шапкой. */
-function alignIntoView(el: HTMLElement) {
-  const lenis = getLenis();
-  if (lenis) {
-    lenis.scrollTo(lenis.scroll + el.getBoundingClientRect().top - HEADER_OFFSET, { duration: 0.7, lock: true });
-  } else {
-    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - HEADER_OFFSET, behavior: 'smooth' });
-  }
-}
-
 export default function MenuSection({ sections: all }: { sections: PriceSection[] }) {
   const reduced = usePrefersReducedMotion();
   const baseId = useId();
   const [activeId, setActiveId] = useState(all[0].id);
   const panelRef = useRef<HTMLDivElement>(null);
-  const alignedRef = useRef(false);
   const PRICE_SECTIONS = all;
 
   // Колесо над панелью крутит саму панель; когда она дошла до края — отдаём колесо Lenis, он плавно едет дальше по странице.
@@ -38,26 +23,13 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
     const el = panelRef.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      // Блок наполовину за краем экрана: при первом колесе под курсором ставим его в экран целиком
-      if (!alignedRef.current) {
-        const r = el.getBoundingClientRect();
-        if (r.top < HEADER_OFFSET - 8 || r.bottom > window.innerHeight) {
-          alignedRef.current = true;
-          alignIntoView(el);
-        }
-      }
       const max = el.scrollHeight - el.clientHeight;
       const canScroll = e.deltaY < 0 ? el.scrollTop > 0 : el.scrollTop < max - 1;
       if (max > 0 && canScroll) e.stopPropagation();
     };
-    const onLeave = () => {
-      alignedRef.current = false;
-    };
     el.addEventListener('wheel', onWheel, { passive: true });
-    el.addEventListener('mouseleave', onLeave);
     return () => {
       el.removeEventListener('wheel', onWheel);
-      el.removeEventListener('mouseleave', onLeave);
     };
   }, []);
   const active = PRICE_SECTIONS.find((s) => s.id === activeId) ?? PRICE_SECTIONS[0];
