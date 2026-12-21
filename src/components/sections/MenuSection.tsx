@@ -109,7 +109,7 @@ export default function MenuSection({ sections: all }: { sections: PriceSection[
           aria-labelledby={`${baseId}-tab-${active.id}`}
           ref={panelRef}
           tabIndex={-1}
-          className="mt-8 grid max-h-[min(calc(100svh-8rem),56rem)] gap-x-6 gap-y-2 overflow-y-auto overscroll-none **:overscroll-none rounded-[2rem] border border-ink/15 bg-ink/[0.04] p-3 sm:p-4 lg:grid-cols-2 [scrollbar-color:rgba(107,23,48,0.45)_transparent] [scrollbar-width:thin]"
+          className="mt-8 grid max-h-[min(calc(100svh-8rem),56rem)] gap-x-6 gap-y-2 overflow-y-auto overscroll-auto **:overscroll-auto rounded-[2rem] border border-ink/15 bg-ink/[0.04] p-3 sm:p-4 lg:grid-cols-2 [scrollbar-color:rgba(107,23,48,0.45)_transparent] [scrollbar-width:thin]"
         >
           {tall ? (
             <ul className="col-span-full grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
